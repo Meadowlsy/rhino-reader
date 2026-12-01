@@ -1,7 +1,8 @@
 {
   "site_id": "rhino-reader",
-  "build_id": "8db7befd2d8754139b5947fc3bb58fe417c083519d72258e3d5d3cc935ec4b82",
+  "build_id": "69e4a21f9a5af0f3fb7d79062e3e9ac54e614d28f701ec60bc4f36b6fd1051df",
   "video_ids": [
+    "NjscSlMhaVE",
     "aa5ps8bjF1o",
     "clJ37DZg2po",
     "ahHigtP50So",
@@ -22,5 +23,5 @@
     "qcdt6yQKt_4",
     "-C0B7AEwOcU"
   ],
-  "latest_published_date": "2026-11-26"
+  "latest_published_date": "2026-12-01"
 }
