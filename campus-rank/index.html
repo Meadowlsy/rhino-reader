@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>创客营1、2班 · 第二周排名与视频号入口</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;background:#f4f5f7;color:#1a1a1a;padding:16px 12px 60px;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:20px;line-height:1.35;margin-bottom:6px}
+.sub{color:#666;font-size:13px;line-height:1.6;margin-bottom:14px}
+.tag{display:inline-block;background:#fff0f1;color:#c02c0e;font-size:11px;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:middle}
+.toolbar{background:#fff;border:1px solid #e6e8eb;border-radius:10px;padding:10px 12px;margin-bottom:14px;display:flex;gap:8px;align-items:center;position:sticky;top:8px;z-index:5}
+.toolbar input{flex:1;min-width:0;border:1px solid #ddd;border-radius:7px;padding:9px 11px;font-size:15px}
+.toolbar button{border:1px solid #ddd;background:#fff;border-radius:7px;padding:9px 12px;font-size:13px;white-space:nowrap;cursor:pointer}
+.toolbar button.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.stat{font-size:12px;color:#888;margin-bottom:10px;display:flex;gap:12px;flex-wrap:wrap}
+.stat b{color:#333}
+.card{background:#fff;border:1px solid #e6e8eb;border-radius:11px;padding:12px 13px;margin-bottom:9px;display:block}
+.rk{float:left;width:34px;height:34px;margin-right:10px;border-radius:9px;background:#f0f1f3;color:#666;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.card.top10 .rk{background:#c02c0e;color:#fff}
+.meta{min-width:0;overflow:hidden}
+.nm{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cls{font-size:11px;font-weight:400;color:#1a5fb4;background:#e8f0fe;padding:1px 6px;border-radius:4px}
+.cls.c2{color:#c02c0e;background:#fdece8}
+.card:after{content:'';display:block;clear:both}
+.sc{font-size:12px;color:#888;margin-top:4px;font-variant-numeric:tabular-nums}
+.sc b{color:#333;font-size:13px}
+.go{display:flex;align-items:center;justify-content:center;width:100%;height:36px;margin-top:9px;border-radius:8px;background:#1a1a1a;color:#fff;text-decoration:none;font-size:14px;font-weight:600;clear:both}
+.go.work{background:#3a6ea5}
+.go.none{background:#e9eaec;color:#999;pointer-events:none}
+.kind{font-size:10px;color:#999;margin-top:3px}
+.foot{font-size:12px;color:#888;line-height:1.7;margin-top:18px;border-top:1px solid #e6e8eb;padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>创客营 1、2班 · 第二周排名与视频号入口<span class="tag">手机点开直达视频号</span></h1>
+<div class="sub">按第二周评分三项和（内容结构40＋观点深度30＋学习积极度30）从高到低排列，名次越靠前越在上面。点下方按钮直接打开该同学的视频号作品，请用微信扫码或长按链接打开。红底名次为前十。</div>
+<div class="toolbar">
+  <input id="q" type="search" placeholder="搜索姓名…" autocomplete="off">
+  <button id="f1" data-f="1班">1班</button>
+  <button id="f2" data-f="2班">2班</button>
+  <button id="fa" class="on" data-f="all">全部</button>
+</div>
+<div class="stat" id="stat"></div>
+<div id="list">
+<div class="card top10" data-n="黄旭城" data-c="1班"><div class="rk">1</div><div class="meta"><div class="nm">黄旭城<span class="cls">1班</span></div><div class="sc">三项和 <b>99</b> ｜ 结构 40 · 观点 29 · 积极 30</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AdNv7wFo0f" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card top10" data-n="李欣" data-c="2班"><div class="rk">2</div><div class="meta"><div class="nm">李欣<span class="cls c2">2班</span></div><div class="sc">三项和 <b>98</b> ｜ 结构 40 · 观点 30 · 积极 28</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AiantOz9yQ" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card top10" data-n="聂明辉" data-c="2班"><div class="rk">3</div><div class="meta"><div class="nm">聂明辉<span class="cls c2">2班</span></div><div class="sc">三项和 <b>97</b> ｜ 结构 40 · 观点 29 · 积极 28</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AU8qPvvnsd" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card top10" data-n="陈淑铃" data-c="2班"><div class="rk">4</div><div class="meta"><div class="nm">陈淑铃<span class="cls c2">2班</span></div><div class="sc">三项和 <b>96</b> ｜ 结构 40 · 观点 27 · 积极 29</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AHkggJvNlu" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card top10" data-n="徐曼萁" data-c="2班"><div class="rk">5</div><div class="meta"><div class="nm">徐曼萁<span class="cls c2">2班</span></div><div class="sc">三项和 <b>95</b> ｜ 结构 39 · 观点 28 · 积极 28</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/Azwum1uAEQ" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card top10" data-n="焦景轩" data-c="2班"><div class="rk">6</div><div class="meta"><div class="nm">焦景轩<span class="cls c2">2班</span></div><div class="sc">三项和 <b>94</b> ｜ 结构 37 · 观点 28 · 积极 29</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AGUYVtmlT" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card top10" data-n="王玉佳" data-c="2班"><div class="rk">7</div><div class="meta"><div class="nm">王玉佳<span class="cls c2">2班</span></div><div class="sc">三项和 <b>93</b> ｜ 结构 37 · 观点 27 · 积极 29</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AtooclEu8r" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card top10" data-n="蔡嘉淇" data-c="1班"><div class="rk">8</div><div class="meta"><div class="nm">蔡嘉淇<span class="cls">1班</span></div><div class="sc">三项和 <b>90</b> ｜ 结构 36 · 观点 24 · 积极 30</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AFgRYnBxrv" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card top10" data-n="柴悦" data-c="1班"><div class="rk">9</div><div class="meta"><div class="nm">柴悦<span class="cls">1班</span></div><div class="sc">三项和 <b>90</b> ｜ 结构 40 · 观点 28 · 积极 22</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/A64nqt5OR" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card top10" data-n="唐佳惠" data-c="2班"><div class="rk">10</div><div class="meta"><div class="nm">唐佳惠<span class="cls c2">2班</span></div><div class="sc">三项和 <b>90</b> ｜ 结构 36 · 观点 26 · 积极 28</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/A1HT1M04OD" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="黄海施" data-c="2班"><div class="rk">11</div><div class="meta"><div class="nm">黄海施<span class="cls c2">2班</span></div><div class="sc">三项和 <b>89</b> ｜ 结构 36 · 观点 25 · 积极 28</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AY0GzsrWIx" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="王姝懿" data-c="2班"><div class="rk">12</div><div class="meta"><div class="nm">王姝懿<span class="cls c2">2班</span></div><div class="sc">三项和 <b>88</b> ｜ 结构 37 · 观点 21 · 积极 30</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AZw4E96sxH" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="姚宇晖" data-c="2班"><div class="rk">13</div><div class="meta"><div class="nm">姚宇晖<span class="cls c2">2班</span></div><div class="sc">三项和 <b>88</b> ｜ 结构 36 · 观点 26 · 积极 26</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/Ajn3sCeJv5" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="苏拉" data-c="2班"><div class="rk">14</div><div class="meta"><div class="nm">苏拉<span class="cls c2">2班</span></div><div class="sc">三项和 <b>87</b> ｜ 结构 36 · 观点 25 · 积极 26</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/Ax5zUTHZKv" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="冯婧尧" data-c="1班"><div class="rk">15</div><div class="meta"><div class="nm">冯婧尧<span class="cls">1班</span></div><div class="sc">三项和 <b>85</b> ｜ 结构 35 · 观点 27 · 积极 23</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/ArAA3GvvgO" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="林俊佩" data-c="2班"><div class="rk">16</div><div class="meta"><div class="nm">林俊佩<span class="cls c2">2班</span></div><div class="sc">三项和 <b>85</b> ｜ 结构 33 · 观点 24 · 积极 28</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AqPKcVHRZ6" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="刘政" data-c="1班"><div class="rk">17</div><div class="meta"><div class="nm">刘政<span class="cls">1班</span></div><div class="sc">三项和 <b>83</b> ｜ 结构 37 · 观点 26 · 积极 20</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AmdNaML8Ji" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="王子依" data-c="1班"><div class="rk">18</div><div class="meta"><div class="nm">王子依<span class="cls">1班</span></div><div class="sc">三项和 <b>83</b> ｜ 结构 34 · 观点 23 · 积极 26</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/A7JWNj5CTU" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="孙语悦" data-c="1班"><div class="rk">19</div><div class="meta"><div class="nm">孙语悦<span class="cls">1班</span></div><div class="sc">三项和 <b>82</b> ｜ 结构 37 · 观点 25 · 积极 20</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/A7FbNs5mY5" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="李亚楠" data-c="2班"><div class="rk">20</div><div class="meta"><div class="nm">李亚楠<span class="cls c2">2班</span></div><div class="sc">三项和 <b>81</b> ｜ 结构 35 · 观点 24 · 积极 22</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AFV2SEkQ7" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="侯博" data-c="2班"><div class="rk">21</div><div class="meta"><div class="nm">侯博<span class="cls c2">2班</span></div><div class="sc">三项和 <b>79</b> ｜ 结构 35 · 观点 24 · 积极 20</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AVwHKRJDG" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="李睿之" data-c="2班"><div class="rk">22</div><div class="meta"><div class="nm">李睿之<span class="cls c2">2班</span></div><div class="sc">三项和 <b>79</b> ｜ 结构 34 · 观点 24 · 积极 21</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AM8O3E1wcz" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="韩丹" data-c="1班"><div class="rk">23</div><div class="meta"><div class="nm">韩丹<span class="cls">1班</span></div><div class="sc">三项和 <b>78</b> ｜ 结构 32 · 观点 21 · 积极 25</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AzqCc7P9vi" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="何芳怡" data-c="2班"><div class="rk">24</div><div class="meta"><div class="nm">何芳怡<span class="cls c2">2班</span></div><div class="sc">三项和 <b>78</b> ｜ 结构 34 · 观点 24 · 积极 20</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AvLXgYdCC" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="王怡龙" data-c="2班"><div class="rk">25</div><div class="meta"><div class="nm">王怡龙<span class="cls c2">2班</span></div><div class="sc">三项和 <b>78</b> ｜ 结构 30 · 观点 23 · 积极 25</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/ApwmXdhkI" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="王源源" data-c="1班"><div class="rk">26</div><div class="meta"><div class="nm">王源源<span class="cls">1班</span></div><div class="sc">三项和 <b>76</b> ｜ 结构 32 · 观点 22 · 积极 22</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AXVLKJLJEI" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="白元琴" data-c="2班"><div class="rk">27</div><div class="meta"><div class="nm">白元琴<span class="cls c2">2班</span></div><div class="sc">三项和 <b>75</b> ｜ 结构 33 · 观点 22 · 积极 20</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/Ajft1OgCnq" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="樊增文" data-c="1班"><div class="rk">28</div><div class="meta"><div class="nm">樊增文<span class="cls">1班</span></div><div class="sc">三项和 <b>75</b> ｜ 结构 32 · 观点 23 · 积极 20</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/ANMJU5nDlI" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="潘玉青" data-c="1班"><div class="rk">29</div><div class="meta"><div class="nm">潘玉青<span class="cls">1班</span></div><div class="sc">三项和 <b>75</b> ｜ 结构 33 · 观点 22 · 积极 20</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AkcO13A8tp" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="曾袁福" data-c="1班"><div class="rk">30</div><div class="meta"><div class="nm">曾袁福<span class="cls">1班</span></div><div class="sc">三项和 <b>74</b> ｜ 结构 31 · 观点 21 · 积极 22</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/A4F6R4TU0" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="郭文睿" data-c="2班"><div class="rk">31</div><div class="meta"><div class="nm">郭文睿<span class="cls c2">2班</span></div><div class="sc">三项和 <b>74</b> ｜ 结构 31 · 观点 20 · 积极 23</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AClpOgxUYK" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="许忠果" data-c="1班"><div class="rk">32</div><div class="meta"><div class="nm">许忠果<span class="cls">1班</span></div><div class="sc">三项和 <b>74</b> ｜ 结构 30 · 观点 20 · 积极 24</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/ARujP8EYk" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="阮玉洁" data-c="1班"><div class="rk">33</div><div class="meta"><div class="nm">阮玉洁<span class="cls">1班</span></div><div class="sc">三项和 <b>73</b> ｜ 结构 32 · 观点 21 · 积极 20</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AvJJGzhUIB" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="张诗晗" data-c="1班"><div class="rk">34</div><div class="meta"><div class="nm">张诗晗<span class="cls">1班</span></div><div class="sc">三项和 <b>70</b> ｜ 结构 30 · 观点 20 · 积极 20</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AGHW2V32FK" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="孙浩然" data-c="1班"><div class="rk">35</div><div class="meta"><div class="nm">孙浩然<span class="cls">1班</span></div><div class="sc">三项和 <b>65</b> ｜ 结构 28 · 观点 19 · 积极 18</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AFHsNtoLWB" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="武怡坤" data-c="2班"><div class="rk">36</div><div class="meta"><div class="nm">武怡坤<span class="cls c2">2班</span></div><div class="sc">三项和 <b>61</b> ｜ 结构 25 · 观点 16 · 积极 20</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AxINpfRX2F" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="白晓金" data-c="1班"><div class="rk">37</div><div class="meta"><div class="nm">白晓金<span class="cls">1班</span></div><div class="sc">三项和 <b>47</b> ｜ 结构 15 · 观点 14 · 积极 18</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/A16clvnSnv" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="王钊冉" data-c="1班"><div class="rk">38</div><div class="meta"><div class="nm">王钊冉<span class="cls">1班</span></div><div class="sc">三项和 <b>43</b> ｜ 结构 19 · 观点 10 · 积极 14</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AZTbb6QK6" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="侯家壮" data-c="1班"><div class="rk">39</div><div class="meta"><div class="nm">侯家壮<span class="cls">1班</span></div><div class="sc">三项和 <b>36</b> ｜ 结构 10 · 观点 8 · 积极 18</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AZF2EXxD7r" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="王金玉" data-c="1班"><div class="rk">40</div><div class="meta"><div class="nm">王金玉<span class="cls">1班</span></div><div class="sc">三项和 <b>34</b> ｜ 结构 9 · 观点 7 · 积极 18</div><div class="kind">视频号作品 · 微信内打开</div></div><a class="go work" href="https://weixin.qq.com/sph/AfG0D8zp5K" target="_blank" rel="noopener">打开视频</a></div>
+<div class="card" data-n="陈昊" data-c="1班"><div class="rk">41</div><div class="meta"><div class="nm">陈昊<span class="cls">1班</span></div><div class="sc">三项和 <b>12</b> ｜ 结构 0 · 观点 0 · 积极 12</div><div class="kind">该生无视频号作品链接</div></div><span class="go none">无链接</span></div>
+</div>
+<div class="foot">
+· 共 41 人参与第二周排名（1班21人、2班20人）；已退出／请假的 5 人不参与排名、未列入。<br>
+· 链接来源：优先第8次作业（特斯拉铁粉）的视频号作品链接；第8次未提交或没填视频号的同学，保留其第6次/运营库的视频号作品链接。均需在微信内打开。<br>
+
+· 链接需在微信内打开体验最佳；在手机浏览器点开会跳到视频号网页版。<br>
+· 排名依据为本地《【第2周评分】2026三亚学院校园创客第二周评分表》企业行 E/F/G 三项和，分数为第一周照抄基准＋第二周在线评分回填后的结果。
+</div>
+</div>
+<script>
+var box=document.getElementById('list'),cards=[].slice.call(box.children),q=document.getElementById('q'),btns=[].slice.call(document.querySelectorAll('.toolbar button')),stat=document.getElementById('stat'),f='all',kw='';
+function run(){var n=0;cards.forEach(function(c){var ok=(f==='all'||c.dataset.c===f)&&c.dataset.n.indexOf(kw)>-1;c.style.display=ok?'':'none';if(ok)n++;});stat.innerHTML='显示 <b>'+n+'</b> / '+cards.length+' 人 · 视频号作品 <b>40</b>'+(cards.length-40?' · 无链接 <b>1</b>':'');}
+q.addEventListener('input',function(){kw=this.value.trim();run();});
+btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.classList.remove('on');});b.classList.add('on');f=b.dataset.f;run();});});
+run();
+</script>
+</body>
+</html>
