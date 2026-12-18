@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<title>校园创客营运营总看板 · 总编室周会</title>
+<title>学生运营分析 · 校园创客营</title>
 <style>
 *{box-sizing:border-box}body,h1,h2,h3,p{margin:0}
 :root{--ink:#14294a;--muted:#596c83;--blue:#225bc6;--bg:#f1f5fa;--line:#e0e8f1;--green:#007562;--amber:#9f4c0d}
@@ -48,38 +48,121 @@ table:has(#compare) thead,table:has(#recent) thead{display:none}
 .measure{justify-content:start}
 }
 body{font-size:15px}.wrap{max-width:1330px}.navbtn{font-size:14px}.navbtn.on{background:#2559bb}.gtitle{margin-top:13px}nav summary{padding:12px 9px;color:#bed1e8;font-size:14px}nav details{border-top:1px solid #314661;margin-top:14px}
-.lead{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.lead>div{padding:22px 26px}.lead>div:first-child{background:#153664;color:white;height:100%}
-.lead h2{font-size:clamp(20px,1.62vw,26px);margin:6px 0 11px}.lead p,.agenda p,.intro{line-height:1.75;color:#425774}.lead p{font-size:14px}.lead>div:first-child p{color:#e0ecff}.lead a,.lead>div:first-child>b{color:#a6e3db;font-size:14px}.lead a{display:inline-block;margin-top:14px;font-weight:600}
-.bars{display:flex;justify-content:space-around;gap:5px;align-items:end;margin:15px 0}.bars>div{text-align:center;flex:1}.bars i{display:block;background:#4279d3;border-radius:5px 5px 0 0;width:65%;margin:1px auto 5px}.bars>div:last-child i{background:#148373}
-.agenda a{display:grid;grid-template-columns:32px minmax(0,1fr) 105px;align-items:center;gap:15px;border-top:1px solid var(--line);padding:14px 0}.agenda h2{margin-bottom:10px}.agenda h3{font-size:16px;color:var(--ink);margin-bottom:2px}.agenda a:hover{text-decoration:none}.agenda a:hover h3{color:var(--blue)}.agenda a:last-child{padding-bottom:0}.agenda strong{text-align:right;font-size:14px}.agenda em{font:600 21px/1.5 system-ui;color:#5380c9}.agenda p{font-size:14px}
 .footrow,.keypair{margin:14px 0}.intro{max-width:78ch}.seg,.keypair{display:flex;gap:5px;flex-wrap:wrap}.seg button{font-size:13px;padding:6px 11px;border-radius:7px;color:#405674;background:#f2f5fa}.seg button[aria-pressed=true]{background:#204fa4;color:#fff}
 .compareline{display:grid;grid-template-columns:78px 1fr 105px;gap:13px;align-items:center;padding:9px 0;border-top:1px solid #edf1f7;font-size:14px}.values{text-align:right;display:grid}.meter{height:9px;background:#eff3fa;overflow:hidden;border-radius:4px}.meter i{display:block;height:100%;border-radius:4px}.meter+.meter{margin-top:13px}.keypair{gap:16px;font-size:13px}.sub{display:block;font-weight:400}.responsive td:first-child .meter{height:4px;margin-top:3px}.responsive th,.responsive td{padding:9px 8px}.responsive{font-size:14px}
-@media(max-width:1000px){.lead{grid-template-columns:1fr}.lead>div{padding:18px}.agenda a{grid-template-columns:26px auto;gap:6px}.agenda strong{grid-column:2;text-align:left}}
-@media(max-width:670px){
-h1{font-size:23px}.wrap{padding:16px 12px 36px}.lead>div{padding:16px}.agenda a{display:block}.agenda em{font-size:14px}.agenda strong{display:block;margin-top:6px}.seg button{padding:6px 8px}.compareline{grid-template-columns:58px 1fr 88px;gap:6px;font-size:13px}
-.responsive table,.responsive tbody{display:block}.responsive table thead{display:none}.responsive tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 4px;border-top:1px solid var(--line)}
-.responsive tbody tr td{padding:0;white-space:normal;text-align:left;border:0;position:static;background:none;font-size:14px;overflow-wrap:anywhere}.responsive tbody tr td:first-child,#timing tr td:nth-child(2){grid-column:1/-1}
-.responsive td:not(:first-child):before{content:attr(data-label);display:block;color:var(--muted);font-size:11px}
+
+body{flex-direction:column;font-size:14px;line-height:1.5;background:#f2f5fa}
+aside{display:block;flex:0 0 auto;padding:0;overflow:visible;background:#102847;z-index:5}
+.topbar,.brief{width:min(100%,1480px);padding-inline:clamp(16px,2.35vw,40px);margin:auto}
+.topbar,nav,.cap,.cap>div,.brief-head,.state,.drawerHead{display:flex;align-items:center;gap:12px}
+.topbar{height:48px;gap:30px}.brand{padding:0;font-size:17px;display:flex;gap:10px;align-items:center}
+.brand svg{width:24px;height:24px}.topbar nav{height:100%;gap:6px}
+nav>.navbtn,nav summary{padding:5px 14px;white-space:nowrap;font-size:14px;border-radius:6px;width:auto;color:#d3deef;margin:0}
+nav>.navbtn.on{background:#ffffff21;color:white}.navbtn.on:after{content:none}
+#archive{position:relative;margin:0;border:none}#archive summary{display:block;cursor:pointer}#archive summary::-webkit-details-marker{display:none}
+#archive summary:after{content:'⌄';margin-left:7px}#archive summary:hover,#archive[open] summary{background:#ffffff16}
+#archive .menu{position:absolute;top:40px;left:0;min-width:216px;padding:6px 10px 12px;background:#122c50;border-radius:10px;box-shadow:0 12px 28px #10264238}
+.menu .gtitle{margin:6px 10px 4px}.menu .navbtn{padding:6px 10px}.menu .stamp{margin:8px 10px 0;padding-top:8px}
+.top-right{margin-left:auto;color:#c7d5e8;font-size:12px;letter-spacing:1px}
+.brief{--gap:clamp(10px,1.55vh,16px);--pad:clamp(14px,1.4vw,22px);--step:clamp(8px,1.35vh,14px);--font:clamp(13px,1.03vw,15px);font-size:var(--font);padding-bottom:12px}
+.brief-head,.cap,.drawerHead{justify-content:space-between}.brief-head{padding:clamp(12px,2vh,22px) 0}
+.brief-head h1{font-size:clamp(20px,1.75vw,27px);letter-spacing:0;line-height:1.36;margin:3px 0 0}.brief-head h1 span,.take strong{color:var(--blue)}
+.asof{white-space:nowrap;color:var(--muted);font-size:13px}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+.tile,.drill{min-width:0;background:white;border:1px solid #dce5f0;box-shadow:0 2px 3px #16335903;border-radius:12px}
+.tile{padding:var(--step) var(--pad);display:flex;flex-direction:column;justify-content:space-between;line-height:1.45}
+.cap h2{font-size:clamp(16px,1.22vw,19px);letter-spacing:.15px;display:flex;align-items:center;gap:9px}
+.cap h2 i{font:650 12px/22px system-ui;text-align:center;color:#2054ab;background:#edf3ff;border-radius:6px;width:26px}
+.cap{margin-bottom:6px;min-height:26px}.cap button,.drawerHead button{font-size:13px;color:#245cb7;white-space:nowrap;padding:4px 0}
+.cap button:after{content:"";display:inline-block;width:6px;height:6px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin:0 3px 3px 8px}
+.cap button[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:0}.cap button:hover,.drawerHead button:hover{text-decoration:underline}
+.tile:has([aria-expanded=true]){border-color:#87a9e0}
+.caption,.driver small{color:#536982;font-size:clamp(12px,.93vw,13px)}.caption{padding-top:6px}.take{margin:1px 0 6px;color:#354d6c}
+.mini-table{font-size:inherit;margin:0;width:100%}.mini-table td,.mini-table th{text-align:right;padding:clamp(3px,.54vh,6px) 6px;line-height:1.36}
+.mini-table td:first-child,.mini-table th:first-child{text-align:left}.mini-table th{font-size:.93em}.mini-table td:last-child{text-align:right;font-size:.93em;color:#426181}
+.mini-table td:first-child{font-weight:600}.mini-table b{font-weight:650;color:#126b60}
+.week-mini{display:grid;grid-template-columns:1.12fr repeat(5,1fr);text-align:center;align-items:center;row-gap:0}
+.week-mini>span,.week-mini>strong{padding:clamp(2px,.42vh,5px) 0;border-bottom:1px solid #edf1f7}
+.week-mini>.wk-h{background:#f5f8fc;font-size:.93em;color:#4b617d;border:0}
+.week-mini>.wk-key{text-align:left;color:#4d617c;padding-left:5px}
+.week-mini>.wk-last{font-weight:650;color:#225bc6}
+.week-mini .spark{grid-column:2/-1;display:grid;grid-template-columns:repeat(5,1fr);position:relative;align-items:start;height:calc(2.4em + 10px);color:#2057b6}
+.spark svg{width:80%;position:absolute;left:10%;top:0;overflow:visible;height:100%}
+.spark b{position:relative;justify-self:center;line-height:1.2;background:white;border-radius:2px;padding:0 3px}
+.spark b:after{content:'';display:block;width:6px;height:6px;background:#2664bd;border:1px solid white;border-radius:50%;position:absolute;left:calc(50% - 4px);top:calc(100% + 1px)}
+.week-mini>.total-key{border:0;font-weight:600;text-align:left;padding-left:5px}
+.driver,.todoMini{display:grid;grid-template-columns:6.2em minmax(0,1fr);align-items:start;gap:8px;padding:var(--step) 0;border-top:1px solid #e7edf4}
+.cap+.driver,.state+.todoMini{border-top:0;padding-top:4px}
+.driver small{display:block;margin-top:2px}.driver>div:last-child,.todoMini>div{color:#344b68}
+.driver>div:last-child b{color:var(--ink)}.driver:last-child,.todoMini:last-child{padding-bottom:3px}
+.track{display:grid;grid-template-columns:8em 1fr 2.7em;align-items:center;gap:10px;font-size:.98em;line-height:1.6}
+.track u{display:block;background:#edf2f8;height:7px;border-radius:8px}.track i{height:100%;display:block;border-radius:8px;background:#2871cf}.track+.track i{background:#7e99bc}
+.track+p{margin-top:4px}.state{gap:0;justify-content:space-around;background:#f2f6fb;border-radius:6px;padding:6px 0;margin:0 0 4px}
+.state span{flex:1;text-align:center;font-size:.96em}.state span+span{border-left:1px solid #dce6ef}.state b{font-size:1.1em}
+.todoMini{grid-template-columns:5.3em 1fr}.todoMini>b{color:#1e548f}
+.drill{grid-column:1/-1;padding:0 var(--pad) 14px;border-color:#adc3e5;scroll-margin-top:8px}
+.drill[hidden]{display:none!important}.drawerHead{position:sticky;top:0;z-index:3;background:white;padding:10px 0 8px;border-bottom:1px solid var(--line);gap:8px}
+.drawerHead h2{font-size:16px}.drawerHead button{min-width:64px}.drill .wrap{padding:8px 0 0;max-width:none}
+.drill h1{font-size:17px}.drill .head{margin:0 0 7px}.drill .eyebrow{display:none}
+.drill .intro{max-width:none;font-size:14px}.drill .box{margin-top:10px;padding:12px 15px;box-shadow:none;border-radius:9px}
+.drill h2{font-size:16px}.drill .row{padding:8px 0}.drill .responsive td,.drill .responsive th{padding:6px 8px}
+.drill .split{gap:12px}.drill .tiles{padding:10px 0}.drill .tiles b{font-size:20px}.drill .compareline{padding:5px 0}
+.drill #vs,.drill #speedCompare{max-width:800px;margin-inline:auto}.drill footer{padding:10px 0 0}
+#weeklyCard,#growthCard{order:1}
+#ops,#growth{order:2}
+#driversCard,#actionCard{order:3}
+#topics,#rewards,#issues{order:4}
+@media(max-width:900px){.board>*{order:initial!important}}
+@media(min-width:901px) and (max-height:730px){
+ .topbar{height:42px}.brief-head{padding:9px 0}.brief-head h1{font-size:21px}
+ .brief{--gap:9px;--step:7px;--font:13px}.mini-table td,.mini-table th{padding-block:3px}
+ .week-mini>span,.week-mini>strong{padding-block:2px}.cap{margin-bottom:4px}
+}
+@media(min-width:901px) and (max-height:640px){
+ .brief-head .eyebrow{display:none}.brief-head h1{font-size:19px;margin:0}.brief{--step:5px;--gap:7px}.topbar{height:38px}
+ .cap{min-height:22px;margin-bottom:2px}.caption{padding-top:3px}.cap button{padding-block:2px}.state{padding:4px 0}
+}
+@media(max-width:1090px){.asof{font-size:12px}.top-right{display:none}.topbar{gap:20px}.brief{--pad:12px;padding-inline:14px}.driver{grid-template-columns:5.6em 1fr}.cap>div{gap:9px}.cap{gap:5px}}
+@media(max-width:900px){
+ .topbar{height:46px;justify-content:space-between}.topbar nav{display:none}#mobile{display:block;width:auto;max-width:56%;padding:5px 8px;background:#233f62;color:white;border:1px solid #536884;border-radius:6px}
+ .brief-head{align-items:start;flex-direction:column;gap:4px}.asof{font-size:12px}.board{display:flex;flex-direction:column}.brief{--font:14px;--step:10px;--gap:10px}
+ .tile{gap:2px}.cap button{min-height:32px}.drill{padding:0 10px 10px}
+}
+@media(max-width:520px){
+ .topbar,.brief{padding-inline:10px}.brand{font-size:16px}.brief{--font:13px}.brief-head h1{font-size:20px}
+ .cap h2 i{display:none}.cap button{font-size:12px}.cap>div{gap:10px}.cap h2{font-size:16px}.cap button:after{margin-left:4px}
+ .mini-table td,.mini-table th{padding:5px 2px;font-size:12px}.mini-table th{font-size:11px}
+ .week-mini{grid-template-columns:1.35fr repeat(5,1fr);font-size:12px}.week-mini>.wk-key,.week-mini>.total-key{padding-left:1px}
+ .driver,.todoMini{grid-template-columns:1fr;gap:3px}.driver small{display:inline;margin-left:10px}
+ .track{grid-template-columns:7.4em 1fr 2.2em}.state span{font-size:12px}.state span b{display:block}
+ .drill .box{padding:9px}.drill .seg{gap:4px}.drill .seg button{font-size:12px;padding:5px 7px}
+ .drill .responsive td{padding:0}.drawerHead h2{font-size:15px}.drill .tiles small{font-size:11px}
+}
+ .more{border-top:1px solid var(--line);margin-top:6px;padding:7px 2px 1px}
+.more summary{font-weight:550;font-size:14px;line-height:1.6}.more[open] summary{margin-bottom:8px}.more .row{font-size:14px}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dual .box{min-width:0}
+.drill .box:first-child{margin-top:0}.drill .dual .box{margin-top:0}.drill .wrap>.box{border:none;padding:0;box-shadow:none}.drill .hint,.drill .filters,.drill .footrow{margin:7px 0;padding:6px 8px}
+.drill .responsive th,.drill .responsive td{padding:5px 7px}.drill .row p{margin-top:2px}
+#work{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}#work .row{padding:9px 0}#work .line{gap:4px;font-size:13px}
+@media(max-width:920px){.dual,#work{grid-template-columns:1fr}.drill .table{margin:0}.drill .responsive td,.drill .responsive th{font-size:12px;padding:6px}.drill .table td:first-child,.drill .table th:first-child{position:sticky;left:0;background:#fff;z-index:1;box-shadow:1px 0 #e4ebf3}}
+@media(max-width:670px){.drill .responsive:before{content:"左右滑动查看完整数据";font-size:11px;color:#536982;position:sticky;left:0}.drill .responsive table{margin-top:4px}.drill .legend button,.drill .filters button{font-size:12px;padding:5px 6px}.drill .responsive td:first-child{max-width:108px;white-space:normal}.drill .compareline{grid-template-columns:58px 1fr 88px;gap:6px;font-size:13px}}
+@media print{
+ aside,.cap button,.drill,.asof{display:none!important}
+ body,main,#overview{display:block!important;position:static;height:auto;overflow:visible}
+ .brief{--font:12px;--gap:8px;--step:5px;padding:0}.board{display:grid!important}.brief-head{padding:10px 0}
+ @page{size:A4 landscape;margin:10mm}
 }
 
 </style></head>
 <body>
-<aside>
-<div class="brand">校园创客营<small>三亚学院 · 二期运营总看板</small></div>
-<nav><div class="gtitle">总编室周会</div>
-<button class="navbtn" data-t="overview">本周结论</button>
-<button class="navbtn" data-t="ops">每周数据对比</button>
-<button class="navbtn" data-t="growth">哪些学生进步了</button>
-<button class="navbtn" data-t="topics">哪些选题做得好</button>
-<button class="navbtn" data-t="rewards">激励和发布时间</button>
-<button class="navbtn" data-t="issues">沟通问题跟进</button>
-<div class="gtitle">项目全貌</div>
+<aside><div class="topbar">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="1" y="10" width="5" height="12" rx="2" fill="#86b5ff"/><rect x="9" y="3" width="5" height="19" rx="2" fill="#fff"/><rect x="17" y="6" width="5" height="16" rx="2" fill="#53d4bd"/></svg>校园创客营</div>
+<nav aria-label="页面导航">
+<button class="navbtn" data-t="overview">学生运营分析</button>
 <button class="navbtn" data-t="allclasses">1至4班累计对比</button>
-<details id="archive"><summary>日历、原周报与作品</summary>
-<div class="gtitle">运营节奏</div>
-  <button class="navbtn on" data-t="t0">运营日历</button>
-  <div class="gtitle">周度看板</div>
+<button class="navbtn" data-t="t0">运营日历</button>
+<details id="archive"><summary>往期周报与作品</summary><div class="menu">
+<div class="gtitle">周度看板</div>
   <button class="navbtn" data-t="t1">第一周看板</button>
   <button class="navbtn" data-t="t2">第二周看板</button>
   <button class="navbtn" data-t="t3">第三周看板</button>
@@ -87,90 +170,159 @@ h1{font-size:23px}.wrap{padding:16px 12px 36px}.lead>div{padding:16px}.agenda a{
   <div class="gtitle">作品链接</div>
   <button class="navbtn" data-t="t5">视频号作品链接</button>
   <button class="navbtn" data-t="t6">抖音作品链接</button>
-  <button class="navbtn" data-t="t7">视频号扫码观看</button></details></nav>
+  <button class="navbtn" data-t="t7">视频号扫码观看</button>
 <div class="stamp">日历数据截至 2026-12-18</div>
+</div></details></nav><div class="top-right">三亚学院　/　超吉创客孵化营二期</div>
 <select id="mobile" aria-label="切换看板"></select>
-</aside>
+</div></aside>
 <main>
-<section class="panel" id="overview"><div class="wrap">
-<header class="head"><div><div class="eyebrow">校园创客营　 /　基础 1、2 班</div><h1>1班部分学生追上来了，登记人数还在减少</h1></div><span class="date">总编室周会　·　2026 年 12 月 18 日</span></header>
-<div class="lead"><div><b>先看持续交付的学生</b><h2>1班连续五题发满五个平台且数据完整的10人中，9人单题平均播放提高。</h2><p>樊增文连续两题破万，刘政连续三题接近5千。第10题1班领先31,899次播放，第11题落后37,222次。现在能确认部分学生有进步，全班还没有稳定领先。</p><a href="#growth">看学生表现和沟通时间 →</a></div>
-<div class="mini"><div class="line"><b>每周有发布登记的学生</b><small>两班合计 · 人</small></div><div class="bars" id="overviewBars"></div><p>第1周到第5周，1班从24人降到14人，2班从22人降到18人。登记减少不等于退营。</p></div></div>
-<article class="box agenda"><h2>这周要决定的三件事</h2>
-<a href="#ops"><em>01</em><div><h3>先核实从第4周到第5周少了哪4人</h3><p>1班侯家壮、张诗晗、陈昊和2班何芳怡第4周有登记，第5周未见记录。先查漏填、请假和名单变化，再确定谁需要跟进。</p></div><strong>逐周对比 →</strong></a>
-<a href="#topics"><em>02</em><div><h3>保留车牌题的切入角度，复盘央视领克安全为什么弱</h3><p>同样有35人登记，特斯拉车主来华有7人单题破万，央视领克安全只有1人。快手单条播放中位数从前一题的2,977降至759。</p></div><strong>比较选题 →</strong></a>
-<a href="#rewards"><em>03</em><div><h3>看投流承诺能否带动更多新面孔</h3><p>第11、12题都是30人登记。此前获点名的11人中，次日内发布的从5人增到10人，其余19人中两次都是5人。</p></div><strong>核对激励 →</strong></a>
+<section class="panel" id="overview">
+<div class="brief">
+<header class="brief-head">
+ <div><div class="eyebrow">基础 1、2 班　 /　实战第 6 周</div>
+ <h1>1班有<span>5人</span>连续两题超过此前三题均值，两班周登记人数从46人降到32人</h1></div>
+ <div class="asof">总编室周会　·　2026年12月18日</div>
+</header>
+<div class="board">
+<article class="tile" id="weeklyCard">
+ <div class="cap"><h2><i>01</i>整体运营表现</h2><button data-open="ops">每周明细</button></div>
+ <div class="week-mini" id="weekMini" role="group" aria-label="前五周两班登记人数、分发与已回填播放"></div>
+ <p class="caption">* 第5周比上周少4人，3人在1班。播放暂不含第12题的198条。</p>
 </article>
-<div class="line footrow"><a href="#issues">看已解决和待跟进问题 →</a><a href="#allclasses">查基础1至4班累计数据 →</a></div>
-<footer>第10至12题于12月18日15:19复核。周次按实战选题分组，第5周播放暂含第10、11题，第6周只报告已发生的动作。</footer>
-</div></section>
-<section class="panel" id="ops"><div class="wrap">
-<header class="head"><div><div class="eyebrow">基础 1、2 班　 /　逐周对比</div><h1>第4周发得最多，平均每条播放却最低</h1></div></header>
-<p class="intro">从第3周到第4周，分发从400增至727篇次，播放只增加19.6%。多了一道题，也有少数同学密集分发。蔡嘉淇一人登记126条，占第4周的17.3%。</p>
+<article class="tile" id="growthCard">
+ <div class="cap"><h2><i>02</i>学生成长</h2><button data-open="growth">逐人数据</button></div>
+ <p class="take">1班连续五题均发满5个平台、数据完整的10人中，<strong>9人</strong>近两题平均播放提高。</p>
+ <table class="mini-table"><thead><tr><th>1班学生</th><th>第7–9题均值</th><th>第10题</th><th>第11题</th><th>表现</th></tr></thead><tbody id="highlights"></tbody></table>
+ <p class="caption">按单题跨平台播放合计比较。去掉较弱的第9题，仍有6人提高。</p>
+</article>
+<article class="tile" id="driversCard">
+ <div class="cap"><h2><i>03</i>选题与激励</h2><div><button data-open="topics">选题明细</button><button data-open="rewards">激励明细</button></div></div>
+ <div class="driver">
+  <div><b>选题差异</b><small>单题破万人数</small></div>
+  <div><div class="track"><span>特斯拉车主来华</span><u><i style="width:100%"></i></u><b>7人</b></div>
+  <div class="track"><span>央视领克安全</span><u><i style="width:14.286%"></i></u><b>1人</b></div>
+  <p>两题各35人登记。两班18名可比学生中，15人做安全题的播放更低。</p></div>
+ </div>
+ <div class="driver">
+  <div><b>投流预告</b><small>次日内发布</small></div>
+  <div><p>第12题提前预告投流。与第11题相比，曾获点名的11人中，次日内发布的从<b>5人增至10人</b>。其余19人中，两次均为<b>5人</b>。</p></div>
+ </div>
+ <div class="driver"><div><b>现金激励</b></div><div>累计 <b>8,800元</b>，覆盖10人。蔡嘉淇、陈淑铃合计占 <b>48.9%</b>。</div></div>
+</article>
+<article class="tile" id="actionCard">
+ <div class="cap"><h2><i>04</i>沟通进展与下周行动</h2><button data-open="issues">实名跟进</button></div>
+ <div class="state"><span>核对会话 <b>44份</b></span><span class="green">已解决 <b>5组</b></span><span class="amber">待跟进 <b>10组</b></span></div>
+ <div class="todoMini"><b>跟进成长</b><div>请樊增文复盘两条破万作品。对照第13题，看12月14日收到鼓励的9人是否更早发布。</div></div>
+ <div class="todoMini"><b>核实登记</b><div>请莎莎老师先核实侯家壮、张诗晗、陈昊、何芳怡第5周未登记的原因，再安排补交或辅导。</div></div>
+ <div class="todoMini"><b>扩大激励</b><div>关注持续交付、尚未获奖的学生，记录首次当天发布的人数。另核对7人的平台恢复或投放结果。</div></div>
+</article>
+
+</div>
+</div>
+</section>
+<section class="drill" id="ops" hidden aria-labelledby="drill-ops"><div class="drawerHead"><h2 id="drill-ops">各周登记、分发与播放</h2><button class="dismiss">收起明细 ↑</button></div><div class="wrap">
 <article class="box">
 <div class="line"><h2>六周交付进度</h2><div id="weeklyScope" class="seg"></div></div>
 <div class="table responsive"><table><thead><tr><th>实战周次</th><th>选题</th><th>登记人数</th><th>分发篇次</th><th>已填 / 应回填</th><th>已填播放</th><th>每条平均播放</th></tr></thead><tbody id="weekRows"></tbody></table></div>
 <p class="note">点击前四周可看原周报。每条平均播放只用已回填记录计算。第1周分班只保留汇总，无法分班核实回填数。第5周两班登记含第12题的198条，播放仅看前两题。第6周未见两班分表。</p>
-<div class="hint">第2周，陈淑铃在极氪8X车牌题贡献610,299次播放，占两班全周的59.9%。扣除她在该题的贡献，全周余408,324次，接近第1周的406,657次。</div></article>
+</article>
+<details class="more"><summary>第2周的高播放和第4周的高分发从哪来？</summary>
+<p class="intro">从第3周到第4周，分发从400增至727篇次，播放只增加19.6%。多了一道题，也有少数同学密集分发。蔡嘉淇一人登记126条，占第4周的17.3%。</p>
+<div class="hint">第2周，陈淑铃在极氪8X车牌题贡献610,299次播放，占两班全周的59.9%。扣除她在该题的贡献，全周余408,324次，接近第1周的406,657次。</div>
+</details>
+<details class="more"><summary>按班级对比人数、播放和分发</summary>
 <article class="box"><div class="line"><h2>两个班的差距，在哪一周变小了？</h2><div class="seg" id="weeklyMetric"></div></div>
 <div id="vs"></div><p id="vsExplain" class="note"></p></article>
+</details>
+<details class="more"><summary>第5周缺登名单、第6周安排和数据来源</summary>
 <article class="box"><h2>第5周少了哪几个人？</h2>
 <p class="row">第4周36人中，32人在第5周继续登记，30人三题都交。侯家壮、张诗晗、陈昊第4周各有15条登记，第5周三题均未见。2班何芳怡也未见新登记。建议先由莎莎老师核实名单与排期，再由督导安排具体支持。</p>
 <div class="row"><b>第6周　焕新极氪009光辉上市</b><p>12月17日20:35发题，每人至少两个不同方向。12月19日12时前收视频和链接，12月23日24时前收数据。先核入口与交付，播放回收后再评价。</p></div>
 <details><summary>周次与数据来源</summary><p>按发题周归组，跨周补发保留在原题。第1周用原周报，第2至5周取腾讯发布表。第6题有两条蔡嘉淇的记录误标2班，按运营库归入1班，涉及144次播放。登记篇次含待核链接。四班累计来自另一张汇总表，不能叠加。</p></details></article>
+</details>
 </div></section>
-<section class="panel" id="growth"><div class="wrap">
-<header class="head"><div><div class="eyebrow">基础 1、2 班　 /　学生变化</div><h1>1班的进步有多普遍？</h1></div></header>
-<p class="intro">固定同一批学生和分发量，比较每个人第7至9题与第10至11题的单题平均播放。1班10人中9人提高，2班8人中4人提高。去掉较弱的第9题，1班仍有6人提高。</p>
-<div class="split">
-<article class="box"><h2>樊增文连续两题破万，主力平台换了</h2><div class="row">12月1日，督导和他确认环澳作品的投流链接。第7至9题平均4,880次，第10题26,192次，其中快手22,466次。第11题15,467次，其中抖音10,000次、视频号4,880次。</div><p class="row">两条分别在12月10日和13日发布。14日督导鼓励并提出帮忙扩散。建议请他复盘两条作品开头，核对平台差异及实际投放记录。</p></article>
-<article class="box"><h2>刘政连续三题稳定，柴悦还需观察</h2><div class="row">刘政第9至11题分别为5,099、4,916、4,867次。12月7日获群内点名，14日收到鼓励，17日晚又获点名。第13题需看正式登记和投放结果。</div><p class="row">柴悦第10题22,646次，其中快手20,000次。第11题回到4,861次。建议看她下一题能否在快手之外再做出一条高播放作品。</p></article></div>
+<section class="drill" id="growth" hidden aria-labelledby="drill-growth"><div class="drawerHead"><h2 id="drill-growth">学生分题表现与沟通记录</h2><button class="dismiss">收起明细 ↑</button></div><div class="wrap">
 <article class="box"><div class="line"><h2>同样发五个平台，谁提高了？</h2><div class="seg" id="studentScope"></div></div>
 <p class="note">同一人每题五条且平台不同，五题播放均填齐，排除重复链接和早于发题的异常记录。每列为该学生各题五条播放合计。</p>
 <div id="sampleNote" class="hint"></div>
 <div class="table responsive"><table><thead><tr><th>学生</th><th>07</th><th>08</th><th>09</th><th>10</th><th>11</th><th>前三题均值</th><th>近两题均值</th><th>变化</th></tr></thead><tbody id="studentRows"></tbody></table></div>
 <p class="note">这里只比较持续提交、资料完整的学生。各题热度、发布日与投流也会影响播放。均值与变化分别四舍五入。</p></article>
+<details class="more"><summary>樊增文、刘政、柴悦、蔡嘉淇的变化与沟通时间线</summary>
+<div class="split">
+<article class="box"><h2>樊增文连续两题破万，主力平台换了</h2><div class="row">12月1日，督导和他确认环澳作品的投流链接。第7至9题平均4,880次，第10题26,192次，其中快手22,466次。第11题15,467次，其中抖音10,000次、视频号4,880次。</div><p class="row">两条分别在12月10日和13日发布。14日督导鼓励并提出帮忙扩散。建议请他复盘两条作品开头，核对平台差异及实际投放记录。</p></article>
+<article class="box"><h2>刘政连续三题稳定，柴悦还需观察</h2><div class="row">刘政第9至11题分别为5,099、4,916、4,867次。12月7日获群内点名，14日收到鼓励，17日晚又获点名。第13题需看正式登记和投放结果。</div><p class="row">柴悦第10题22,646次，其中快手20,000次。第11题回到4,861次。建议看她下一题能否在快手之外再做出一条高播放作品。</p></article></div>
 <article class="box"><h2>蔡嘉淇的变化，能从沟通记录里看到</h2>
 <p class="row">11月30日群里表扬她在张丰毅选题响应快。12月2日督导还在提醒选对投流作品、交齐截图。12月9日她已经主动安排第二天发片，12月12日收到封面反馈后当晚改完发布，到第13题开始主动讨论第二条视频该换什么角度。</p>
 <p class="row">第1至5周她分别登记16、37、34、126、99篇次。第4周126条回填41,356次播放。第5周已有99条登记，但第12题36条尚未回收。下一次沟通可从催进度转向比较不同方向的播放与互动。</p></article>
+</details>
+<details class="more"><summary>样本对比及鼓励后的跟进建议</summary>
+<p class="intro">固定同一批学生和分发量，比较每个人第7至9题与第10至11题的单题平均播放。1班10人中9人提高，2班8人中4人提高。去掉较弱的第9题，1班仍有6人提高。</p>
 <article class="box"><h2>怎样判断沟通起了作用？</h2><p class="row">12月14日督导向9名同学发出鼓励。樊增文、刘政、潘玉青在此之前已有好作品。9人中只有刘政出现在17日晚两班的扶持点名名单。被点名和实际交付需要分开核对。</p><p class="row">下一步把这9人第13题的首次发布日期、方向数、平台数和回填播放，与他们各自前两题对照，再看同期未收到本轮鼓励、此前发布时间相近的同学。现有记录能说明谁在持续进步，不能单独证明私聊带来了多少增量。</p></article>
+</details>
 </div></section>
-<section class="panel" id="topics"><div class="wrap">
-<header class="head"><div><div class="eyebrow">基础 1、2 班　 /　选题表现</div><h1>哪道题能带动更多同学？</h1></div></header>
-<div class="split"><article class="box"><h2>极氪8X车牌题总量最高，也有多人跑出成绩</h2><p class="row">第4题合计86.86万次，陈淑铃一人占70.3%。剔除她的贡献，其他人仍有25.83万次，另有6人单题破万。值得保留“天价车牌和中国车”的话题角度。</p><p class="row">第11题世界汽车大奖的总播放与第10题接近，但有回填学生的个人播放中位数从4,148升至4,861。选题复盘可同时看姚宇晖和樊增文两种做法。</p></article>
-<article class="box"><h2>央视领克安全偏弱，问题集中在快手</h2><p class="row">第8、9题各有35人登记。第9题快手总播放少67,166次，占两题总差额的49.7%。视频号也少55,483次。两项合计解释90.7%的差额。</p><p class="row">建议对照12月7日群内点评，复看“央视点赞”和普通报道式标题、开头三秒及事故现场素材。先比较同账号同平台作品，不能据此认定安全题材都弱。</p></article></div>
+<section class="drill" id="topics" hidden aria-labelledby="drill-topics"><div class="drawerHead"><h2 id="drill-topics">分题播放与破万人数</h2><button class="dismiss">收起明细 ↑</button></div><div class="wrap">
 <article class="box"><div class="line"><h2>第3至12题发布明细</h2><div class="seg" id="topicScope"></div></div>
 <div class="line footrow"><div class="seg" id="order"></div><small>色条按当前排序指标对比</small></div>
 <div class="table responsive"><table><thead><tr><th>选题</th><th>登记人数</th><th>已填 / 登记</th><th>播放合计</th><th>个人中位数</th><th>破万人数</th><th>最高个人占比</th></tr></thead><tbody id="topicRows"></tbody></table></div>
 <p class="note">单题先合并同一学生的跨平台播放，再计算有回填学生的中位数、破万人数和最高个人占比。中位数指排在中间的学生大约获得多少播放。未填不计零，第12题暂不排名。</p>
 <details><summary>可能影响排名的记录</summary><p>第8题6组完全相同链接待核，保留原表登记数。第10、11题韩丹有相同链接，黄海施的5条日期早于发题，陈淑铃与蔡嘉淇分别有短链指向同一作品的疑点。此处用于运营复盘，评奖前应核对原作。</p></details></article>
+<details class="more"><summary>第1周两题播放对比</summary>
+<article class="box"><h2>第1周两题单列比较</h2><p class="row">智能表选题记录中，迪拜豪车在1班为83,490次、2班108,508次。天价车牌在1班为108,201次、2班165,599次。两班合计从191,998次增至273,800次，增长42.6%。</p><p class="note">第1周原发布明细已不在当前分表，智能表两题合计与周报快照不同，仅在此同源对比。第13题极氪009光辉等待发布登记。</p></article>
+</details>
+<details class="more"><summary>车牌题与安全题的播放差距</summary>
+<div class="split"><article class="box"><h2>极氪8X车牌题总量最高，也有多人跑出成绩</h2><p class="row">第4题合计86.86万次，陈淑铃一人占70.3%。剔除她的贡献，其他人仍有25.83万次，另有6人单题破万。值得保留“天价车牌和中国车”的话题角度。</p><p class="row">第11题世界汽车大奖的总播放与第10题接近，但有回填学生的个人播放中位数从4,148升至4,861。选题复盘可同时看姚宇晖和樊增文两种做法。</p></article>
+<article class="box"><h2>央视领克安全偏弱，问题集中在快手</h2><p class="row">第8、9题各有35人登记。第9题快手总播放少67,166次，占两题总差额的49.7%。视频号也少55,483次。两项合计解释90.7%的差额。</p><p class="row">建议对照12月7日群内点评，复看“央视点赞”和普通报道式标题、开头三秒及事故现场素材。先比较同账号同平台作品，不能据此认定安全题材都弱。</p></article></div>
+</details>
+<details class="more"><summary>第5周三题的班级差异及回收进展</summary>
 <article class="box"><h2>第5周的两个选题，各班优势不同</h2>
 <div class="row"><b>第10题　极氪全球交付突破100万辆</b><p>1班97,387次，2班65,488次。樊增文和柴悦合计48,838次，约占1班这道题的一半。两班212条中已填182条。</p></div>
 <div class="row"><b>第11题　中国车集体入围世界汽车大奖</b><p>1班61,793次，2班99,015次。2班姚宇晖17,025次、白元琴13,116次、李欣12,976次，三人过万。两班170条中已填155条。</p></div>
 <div class="row"><b>第12题　领克900L上市</b><p>1班101条，2班97条，12月18日24时前收数据。第10、11题还差45条播放，<a href="#issues">查看涉及的6人</a>。</p></div>
 </article>
-<article class="box"><h2>第1周两题单列比较</h2><p class="row">智能表选题记录中，迪拜豪车在1班为83,490次、2班108,508次。天价车牌在1班为108,201次、2班165,599次。两班合计从191,998次增至273,800次，增长42.6%。</p><p class="note">第1周原发布明细已不在当前分表，智能表两题合计与周报快照不同，仅在此同源对比。第13题极氪009光辉等待发布登记。</p></article>
+</details>
 </div></section>
-<section class="panel" id="rewards"><div class="wrap">
-<header class="head"><div><div class="eyebrow">基础 1、2 班　 /　群通知与激励</div><h1>提前说有投流，谁会发得更快？</h1></div></header>
-<p class="intro">第12题有投流预告后，次日结束前发布的人数增加了5人。变化集中在此前获点名的学生。能否带动其他人，以及投流有没有实际到账，还需分别验证。</p>
+<section class="drill" id="rewards" hidden aria-labelledby="drill-rewards"><div class="drawerHead"><h2 id="drill-rewards">发布时间、榜单与投流</h2><button class="dismiss">收起明细 ↑</button></div><div class="wrap">
+<div class="dual">
+<article class="box"><h2>两班已记现金激励8,800元，覆盖10人</h2>
+<div class="table responsive"><table><thead><tr><th>激励阶段</th><th>1班金额</th><th>2班金额</th><th>获奖人数</th><th>1班投流</th><th>2班投流</th></tr></thead><tbody id="money"></tbody></table></div>
+</article>
 <article class="box"><h2>同样30人，第11题和第12题谁动得更快？</h2>
 <p class="row">12月10日第11题发题，群日志未见当晚投流承诺。12月12日第12题有扶持预告，22:14正式发题，当晚发布并转群可获扶持。下表按发题日到次日结束统计，无法精确到小时。</p>
 <div id="speedCompare"></div><p class="note">分组来自12月7日投流机会名单。这11人恰好也是第7题当天发出的全部11人，原本就反应快。第12题当天表内为0人，但当晚群内已有转发与点名，不能按日期列断言无人当晚发布。</p></article>
+</div>
+<details class="more"><summary>各题发题日期、群通知和首发人数</summary>
 <article class="box"><h2>预告、发题和发榜的先后顺序</h2>
 <div class="table responsive"><table><thead><tr><th>群发题日</th><th>选题与群动作</th><th>当天</th><th>至次日</th><th>有效人数</th><th>至次日占比</th></tr></thead><tbody id="timing"></tbody></table></div>
 <p class="note">每人每题只取首个有效发布日期，多平台不重复算人。第10题剔除1人早于发题的日期。第3题41人日期都晚于原截止日，需核实集中补录。第1、2题没有逐人日期，第13题待回收。表内日期不能证明通知发出后几小时完成。</p>
 <div class="hint"><b>明确承诺可能改变首日节奏。</b> 第7题与第8题同为次日截止。第7题提前承诺当晚投流，11人当天发，第8题强调越早越好，7人当天发。到次日两题都是28人，说明差距主要体现在首日。</div></article>
+</details>
+<details class="more"><summary>获奖后，下一题是否发得更快？</summary>
 <article class="box"><h2>发了奖励，下一题会更积极吗？</h2>
 <div class="row"><b>11月30日公布第1周榜单</b><p>在第6、7题均发布的35人中，5名获奖者的当天发布人数从3增至4，其余30人从4增至7。两组都变快，第7题还同时有投流承诺。</p></div>
 <div class="row"><b>12月4日公布第2周榜单</b><p>在第8、9题均发布的34人中，7名获奖者当天发的均为1人，其他27人从6人降到1人。两次发榜后的变化不一致，暂时看不出现金奖能持续提高响应速度。</p></div>
 <div class="row"><b>12月14日公布第3周榜单</b><p>第13题于17日提前预告并点名6人。等本题回收后，可继续看上榜学生是否更早提交、有没有带动首次响应的人。</p></div></article>
-<article class="box"><h2>两班已记现金激励8,800元，覆盖10人</h2>
-<div class="table responsive"><table><thead><tr><th>激励阶段</th><th>1班金额</th><th>2班金额</th><th>获奖人数</th><th>1班投流</th><th>2班投流</th></tr></thead><tbody id="money"></tbody></table></div>
+</details>
+<details class="more"><summary>现金奖、投流覆盖及下一步建议</summary>
 <p class="row">1班3人获奖，2班7人获奖。蔡嘉淇连续三周获卷王之星，陈淑铃连续三周获爆款之星，两人又各获月度之星，合计占两班激励的48.9%。第4周栏目前只记月奖，不能据此判断周奖已经结算。</p>
 <p class="row">投流共20次，覆盖13人。1班5次覆盖5人，2班15次覆盖8人。6人同时获得过现金奖和投流。两班获得任一种激励的共有17人。群里点名、提交链接、表内登记要分别核对。</p>
 <div class="hint"><b>下一步建议</b>　保持原有奖项，另统计“首次当天发布人数”。接下来两道截止时长接近的题，记录预告时间、首次发布时刻、群内转发、实际投放和发布24小时播放。先看过去未获点名的19人有没有增加，再决定是否扩大时效激励。</div>
-</article><footer>来源　腾讯运营库「数据激励」基础班、发布数据表、两班群通知日志。投流次数按运营库记录，缺少逐条投放时间与费用，暂不估算投流回报。</footer>
+</details>
+<footer>来源　腾讯运营库「数据激励」基础班、发布数据表、两班群通知日志。投流次数按运营库记录，缺少逐条投放时间与费用，暂不估算投流回报。</footer>
+</div></section>
+<section class="drill" id="issues" hidden aria-labelledby="drill-issues"><div class="drawerHead"><h2 id="drill-issues">已解决与待跟进事项</h2><button class="dismiss">收起明细 ↑</button></div><div class="wrap">
+<details class="more"><summary>12月14日至18日沟通对象与进度</summary>
+<div class="tiles"><div><small>已核对会话</small><b>44 份</b></div><div><small>12月14日鼓励</small><b class="green">9 人</b></div><div><small>平台待复核</small><b class="amber">7 人</b></div></div>
+<article class="box"><h2>沟通进展</h2>
+<div class="row"><b>12月14日　作品反馈与鼓励</b><p>樊增文、阮玉洁、刘政、潘玉青、王子依、李亚楠、王怡龙、何芳怡、李睿之。</p></div>
+<div class="row"><b>12月17日晚　群内点名扶持6人</b><p>1班孙语悦、刘政、蔡嘉淇，2班聂明辉、焦景轩、陈淑铃。</p></div>
+<div class="row"><b>12月18日上午　单独发送投放表6人</b><p>1班冯婧尧、刘政、孙语悦，2班白元琴、焦景轩、聂明辉。</p></div>
+<p class="hint">两份名单重合4人，共涉及8人。需按作品核对提交、审核和实际投放结果。44份为本轮查阅的会话数，不能据此认定44人均已回复。</p>
+</article>
+</details>
+<article class="box"><div class="line"><h2>问题清单</h2><span class="note">按事项分组，同一人可能涉及多项</span></div>
+<div class="filters"><div class="legend" id="status"></div><input type="search" id="find" placeholder="搜索姓名或事项" aria-label="搜索姓名或事项"></div>
+<p class="note" id="count" aria-live="polite"></p><div id="work"></div>
+</article><footer>来源　基础1、2班群通知、逐一沟通清单、第八及第九轮会话核对记录、选题发布表。待办分工为周会建议。</footer>
 </div></section>
 
 <section class="panel" id="allclasses"><div class="wrap">
@@ -193,20 +345,6 @@ h1{font-size:23px}.wrap{padding:16px 12px 36px}.lead>div{padding:16px}.agenda a{
 <details><summary>为什么分题播放和累计曝光不能直接相加？</summary><p>累计曝光来自智能表的学生汇总，折线取自同表的选题记录，两处更新进度不同。例如第10题的2班在折线中缺数，发布明细已回填 65,488 次播放。两班最新进度以<a href="#topics">发布明细</a>为准，不叠加到四班累计。</p></details>
 </article>
 <footer>人数沿用智能表卡片。学生明细有100条，含已退出记录，累计产出不可直接除以80作为在营人均。来源　腾讯智能表 · 基础班学生情况及选题记录　｜　周会快照独立于运营日历更新</footer>
-</div></section>
-<section class="panel" id="issues"><div class="wrap">
-<header class="head"><div><div class="eyebrow">沟通复盘　/　基础 1、2 班</div><h1>已解决问题与待跟进清单</h1></div><div class="date">沟通核至 12 月 18 日上午　·　回填于 15:19 复核</div></header>
-<div class="tiles"><div><small>已核对会话</small><b>44 份</b></div><div><small>12月14日鼓励</small><b class="green">9 人</b></div><div><small>平台待复核</small><b class="amber">7 人</b></div></div>
-<article class="box"><h2>沟通进展</h2>
-<div class="row"><b>12月14日　作品反馈与鼓励</b><p>樊增文、阮玉洁、刘政、潘玉青、王子依、李亚楠、王怡龙、何芳怡、李睿之。</p></div>
-<div class="row"><b>12月17日晚　群内点名扶持6人</b><p>1班孙语悦、刘政、蔡嘉淇，2班聂明辉、焦景轩、陈淑铃。</p></div>
-<div class="row"><b>12月18日上午　单独发送投放表6人</b><p>1班冯婧尧、刘政、孙语悦，2班白元琴、焦景轩、聂明辉。</p></div>
-<p class="hint">两份名单重合4人，共涉及8人。需按作品核对提交、审核和实际投放结果。44份为本轮查阅的会话数，不能据此认定44人均已回复。</p>
-</article>
-<article class="box"><div class="line"><h2>问题清单</h2><span class="note">按事项分组，同一人可能涉及多项</span></div>
-<div class="filters"><div class="legend" id="status"></div><input type="search" id="find" placeholder="搜索姓名或事项" aria-label="搜索姓名或事项"></div>
-<p class="note" id="count" aria-live="polite"></p><div id="work"></div>
-</article><footer>来源　基础1、2班群通知、逐一沟通清单、第八及第九轮会话核对记录、选题发布表。待办分工为周会建议。</footer>
 </div></section>
 <div class="panel on" id="t0" data-src="<!DOCTYPE html>
 <html lang=&quot;zh-CN&quot;>
@@ -2491,7 +2629,6 @@ function rows(id,data){
  $(id).innerHTML=data.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');labelCells(id);
 }
 const miniBar=(v,max,c=0)=>'<div class="meter"><i style="background:'+colors[c]+';width:'+100*v/max+'%"></i></div>';
-$('overviewBars').innerHTML=X.weeks[0].map((v,i)=>'<div><b>'+v.n+'</b><i style="height:'+v.n*1.25+'px"></i><small>第'+(i+1)+'周</small></div>').join('');
 controls('weeklyScope',classLabels,c=>{
  const body=X.weeks[c].map((v,i)=>[i<4?'<a href="#t'+(i+1)+'">第'+(i+1)+'周 ↗</a>':'第5周',['01–02','03–04','05–06','07–09','10–12'][i],v.n,v.posts,v.fill?v.fill+' / '+v.base:'未分班',fmt(v.pv),v.fill?fmt(v.pv/v.fill):'—']);
  body.push(['第6周','13 起','待交','—','—','待收','—']);rows('weekRows',body);
@@ -2553,17 +2690,70 @@ function list(){
  $('count').textContent=counts.join('　/　');if(!$('work').children.length)$('work').textContent='当前分类没有匹配事项，请切换分类或修改关键词。';
 }
 [...$('status').children].forEach((b,i)=>b.onclick=()=>{status=i;list()});$('find').oninput=list;list();
-const btns=[...document.querySelectorAll('.navbtn')],panels=[...document.querySelectorAll('.panel')];
-function show(){
- const id=btns.some(b=>b.dataset.t===location.hash.slice(1))?location.hash.slice(1):'overview';
- panels.forEach(p=>p.classList.toggle('on',p.id===id));
- btns.forEach(b=>{b.classList.toggle('on',b.dataset.t===id);b.setAttribute('aria-pressed',b.dataset.t===id)});
- $('mobile').value=id;const panel=$(id),f=panel.querySelector('iframe');
+const mini=$('weekMini'),wk=X.weeks[0];
+function weekLine(title,values,header=false){
+ return [title,...values].map((v,i)=>'<span class="'+(header?'wk-h ':'')+(i===0?'wk-key':i===5?'wk-last':'')+'">'+v+'</span>').join('')
+}
+const totals=wk.map(x=>x.n),heights=totals.map(n=>Math.round(36*(totals[0]-n)/(totals[0]-totals[4])));
+mini.innerHTML=weekLine('实战周次',[1,2,3,4,5].map(n=>'第'+n+'周'),true)+
+ '<span class="total-key">登记人数</span><div class="spark"><svg aria-hidden="true" viewBox="0 0 400 100" preserveAspectRatio="none"><polyline vector-effect="non-scaling-stroke" points="'+heights.map((y,i)=>i*100+','+(y+54)).join(' ')+'" fill="none" stroke="#7eade8" stroke-width="2"/></svg>'+
+ totals.map((v,i)=>'<b style="top:'+heights[i]+'%">'+v+'</b>').join('')+'</div>'+
+ weekLine('1班人数',X.weeks[1].map(v=>v.n))+weekLine('2班人数',X.weeks[2].map(v=>v.n))+
+ weekLine('分发篇次',wk.map(v=>v.posts))+weekLine('播放 / 万',wk.map((v,i)=>(v.pv/10000).toFixed(1)+(i===4?'*':'')));
+$('highlights').innerHTML=[['樊增文','连续破万'],['刘政','稳定提升'],['潘玉青','稳步增长'],['柴悦','单题突出']].map(([name,desc])=>{
+ let [,,a,b,c,d,e]=X.paired.find(r=>r[1]===name);
+ const score=n=>n>=10000?'<b>'+fmt(n)+'</b>':fmt(n);
+ return '<tr><td>'+name+'</td><td>'+fmt((a+b+c)/3)+'</td><td>'+score(d)+'</td><td>'+score(e)+'</td><td>'+desc+'</td></tr>';
+}).join('');
+const btns=[...document.querySelectorAll('.navbtn')],panels=[...document.querySelectorAll('main>.panel')];
+const switches=[...document.querySelectorAll('[data-open]')],drawerIds=switches.map(b=>b.dataset.open);
+const select=$('mobile'),archive=$('archive');
+function closeDetails(){
+ switches.forEach(b=>{b.setAttribute('aria-expanded','false');$(b.dataset.open).hidden=true});
+}
+function detail(id,scroll=true){
+ const b=switches.find(el=>el.dataset.open===id);
+ closeDetails();
+ if(!b)return;
+ $(id).hidden=false;b.setAttribute('aria-expanded','true');
+ if(scroll){
+  const page=$('overview'),ref=b.closest('.tile');
+  page.scrollTop+=ref.getBoundingClientRect().top-page.getBoundingClientRect().top-8;
+ }
+}
+function selectPage(id){
+ const dest=drawerIds.includes(id)?'overview':btns.some(b=>b.dataset.t===id)?id:'overview';
+ archive.open=false;closeDetails();
+ panels.forEach(p=>p.classList.toggle('on',p.id===dest));
+ btns.forEach(b=>{b.classList.toggle('on',b.dataset.t===dest);b.setAttribute('aria-pressed',b.dataset.t===dest)});
+ select.value=dest;
+ const panel=$(dest),f=panel.querySelector('iframe');
  if(f&&!f.getAttribute('srcdoc'))f.setAttribute('srcdoc',panel.dataset.src);
  if(!f)panel.scrollTop=0;
- if(id==='allclasses')draw();
- if(/^t[0-7]$/.test(id))$('archive').open=true;
+ if(dest==='allclasses')draw();
+ if(drawerIds.includes(id))detail(id);
 }
-btns.forEach(b=>{b.onclick=()=>location.hash=b.dataset.t;$('mobile').add(new Option(b.textContent,b.dataset.t))});
-$('mobile').onchange=e=>location.hash=e.target.value;window.onhashchange=show;show();
+function route(id){
+ if(location.hash==='#'+id)selectPage(id);
+ else location.hash=id;
+}
+switches.forEach(b=>{
+ const id=b.dataset.open;
+ b.setAttribute('aria-controls',id);
+ b.closest('.tile').after($(id));
+ b.onclick=()=>route($(id).hidden?id:'overview');
+ const drill=$(id);
+ drill.querySelector('.dismiss').onclick=()=>{route('overview');b.focus({preventScroll:true})};
+});
+btns.forEach(b=>{b.onclick=()=>route(b.dataset.t);select.add(new Option(b.textContent.trim(),b.dataset.t))});
+select.onchange=e=>route(e.target.value);
+document.addEventListener('click',e=>{if(!archive.contains(e.target))archive.open=false});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(archive.open){archive.open=false;archive.querySelector('summary').focus()}
+ else if(drawerIds.includes(location.hash.slice(1)))route('overview');
+});
+window.onhashchange=()=>selectPage(location.hash.slice(1));
+selectPage(location.hash.slice(1));
+
 </script></body></html>
