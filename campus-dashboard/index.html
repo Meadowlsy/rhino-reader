@@ -47,14 +47,36 @@ table:has(#compare) thead,table:has(#recent) thead{display:none}
 #compare td:not(:first-child):before,#recent td:not(:first-child):before{content:attr(data-label);display:block;color:var(--muted);font-size:11px}
 .measure{justify-content:start}
 }
+body{font-size:15px}.wrap{max-width:1330px}.navbtn{font-size:14px}.navbtn.on{background:#2559bb}.gtitle{margin-top:13px}nav summary{padding:12px 9px;color:#bed1e8;font-size:14px}nav details{border-top:1px solid #314661;margin-top:14px}
+.lead{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lead>div{padding:22px 26px}.lead>div:first-child{background:#153664;color:white;height:100%}
+.lead h2{font-size:clamp(20px,1.62vw,26px);margin:6px 0 11px}.lead p,.agenda p,.intro{line-height:1.75;color:#425774}.lead p{font-size:14px}.lead>div:first-child p{color:#e0ecff}.lead a,.lead>div:first-child>b{color:#a6e3db;font-size:14px}.lead a{display:inline-block;margin-top:14px;font-weight:600}
+.bars{display:flex;justify-content:space-around;gap:5px;align-items:end;margin:15px 0}.bars>div{text-align:center;flex:1}.bars i{display:block;background:#4279d3;border-radius:5px 5px 0 0;width:65%;margin:1px auto 5px}.bars>div:last-child i{background:#148373}
+.agenda a{display:grid;grid-template-columns:32px minmax(0,1fr) 105px;align-items:center;gap:15px;border-top:1px solid var(--line);padding:14px 0}.agenda h2{margin-bottom:10px}.agenda h3{font-size:16px;color:var(--ink);margin-bottom:2px}.agenda a:hover{text-decoration:none}.agenda a:hover h3{color:var(--blue)}.agenda a:last-child{padding-bottom:0}.agenda strong{text-align:right;font-size:14px}.agenda em{font:600 21px/1.5 system-ui;color:#5380c9}.agenda p{font-size:14px}
+.footrow,.keypair{margin:14px 0}.intro{max-width:78ch}.seg,.keypair{display:flex;gap:5px;flex-wrap:wrap}.seg button{font-size:13px;padding:6px 11px;border-radius:7px;color:#405674;background:#f2f5fa}.seg button[aria-pressed=true]{background:#204fa4;color:#fff}
+.compareline{display:grid;grid-template-columns:78px 1fr 105px;gap:13px;align-items:center;padding:9px 0;border-top:1px solid #edf1f7;font-size:14px}.values{text-align:right;display:grid}.meter{height:9px;background:#eff3fa;overflow:hidden;border-radius:4px}.meter i{display:block;height:100%;border-radius:4px}.meter+.meter{margin-top:13px}.keypair{gap:16px;font-size:13px}.sub{display:block;font-weight:400}.responsive td:first-child .meter{height:4px;margin-top:3px}.responsive th,.responsive td{padding:9px 8px}.responsive{font-size:14px}
+@media(max-width:1000px){.lead{grid-template-columns:1fr}.lead>div{padding:18px}.agenda a{grid-template-columns:26px auto;gap:6px}.agenda strong{grid-column:2;text-align:left}}
+@media(max-width:670px){
+h1{font-size:23px}.wrap{padding:16px 12px 36px}.lead>div{padding:16px}.agenda a{display:block}.agenda em{font-size:14px}.agenda strong{display:block;margin-top:6px}.seg button{padding:6px 8px}.compareline{grid-template-columns:58px 1fr 88px;gap:6px;font-size:13px}
+.responsive table,.responsive tbody{display:block}.responsive table thead{display:none}.responsive tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 4px;border-top:1px solid var(--line)}
+.responsive tbody tr td{padding:0;white-space:normal;text-align:left;border:0;position:static;background:none;font-size:14px;overflow-wrap:anywhere}.responsive tbody tr td:first-child,#timing tr td:nth-child(2){grid-column:1/-1}
+.responsive td:not(:first-child):before{content:attr(data-label);display:block;color:var(--muted);font-size:11px}
+}
+
 </style></head>
 <body>
 <aside>
 <div class="brand">校园创客营<small>三亚学院 · 二期运营总看板</small></div>
 <nav><div class="gtitle">总编室周会</div>
-<button class="navbtn" data-t="overview">四班总览</button>
-<button class="navbtn" data-t="ops">1、2班运营</button>
-<button class="navbtn" data-t="issues">沟通与跟进</button>
+<button class="navbtn" data-t="overview">本周结论</button>
+<button class="navbtn" data-t="ops">每周数据对比</button>
+<button class="navbtn" data-t="growth">哪些学生进步了</button>
+<button class="navbtn" data-t="topics">哪些选题做得好</button>
+<button class="navbtn" data-t="rewards">激励和发布时间</button>
+<button class="navbtn" data-t="issues">沟通问题跟进</button>
+<div class="gtitle">项目全貌</div>
+<button class="navbtn" data-t="allclasses">1至4班累计对比</button>
+<details id="archive"><summary>日历、原周报与作品</summary>
 <div class="gtitle">运营节奏</div>
   <button class="navbtn on" data-t="t0">运营日历</button>
   <div class="gtitle">周度看板</div>
@@ -65,19 +87,100 @@ table:has(#compare) thead,table:has(#recent) thead{display:none}
   <div class="gtitle">作品链接</div>
   <button class="navbtn" data-t="t5">视频号作品链接</button>
   <button class="navbtn" data-t="t6">抖音作品链接</button>
-  <button class="navbtn" data-t="t7">视频号扫码观看</button></nav>
+  <button class="navbtn" data-t="t7">视频号扫码观看</button></details></nav>
 <div class="stamp">日历数据截至 2026-12-18</div>
 <select id="mobile" aria-label="切换看板"></select>
 </aside>
 <main>
 <section class="panel" id="overview"><div class="wrap">
-<header class="head"><div><div class="eyebrow">总编室周会　/　基础 1–4 班</div><h1>校园创客营运营总览</h1></div><div class="date">2026 年 12 月 18 日　·　累计数据</div></header>
+<header class="head"><div><div class="eyebrow">校园创客营　 /　基础 1、2 班</div><h1>1班部分学生追上来了，登记人数还在减少</h1></div><span class="date">总编室周会　·　2026 年 12 月 18 日</span></header>
+<div class="lead"><div><b>先看持续交付的学生</b><h2>1班连续五题发满五个平台且数据完整的10人中，9人单题平均播放提高。</h2><p>樊增文连续两题破万，刘政连续三题接近5千。第10题1班领先31,899次播放，第11题落后37,222次。现在能确认部分学生有进步，全班还没有稳定领先。</p><a href="#growth">看学生表现和沟通时间 →</a></div>
+<div class="mini"><div class="line"><b>每周有发布登记的学生</b><small>两班合计 · 人</small></div><div class="bars" id="overviewBars"></div><p>第1周到第5周，1班从24人降到14人，2班从22人降到18人。登记减少不等于退营。</p></div></div>
+<article class="box agenda"><h2>这周要决定的三件事</h2>
+<a href="#ops"><em>01</em><div><h3>先核实从第4周到第5周少了哪4人</h3><p>1班侯家壮、张诗晗、陈昊和2班何芳怡第4周有登记，第5周未见记录。先查漏填、请假和名单变化，再确定谁需要跟进。</p></div><strong>逐周对比 →</strong></a>
+<a href="#topics"><em>02</em><div><h3>保留车牌题的切入角度，复盘央视领克安全为什么弱</h3><p>同样有35人登记，特斯拉车主来华有7人单题破万，央视领克安全只有1人。快手单条播放中位数从前一题的2,977降至759。</p></div><strong>比较选题 →</strong></a>
+<a href="#rewards"><em>03</em><div><h3>看投流承诺能否带动更多新面孔</h3><p>第11、12题都是30人登记。此前获点名的11人中，次日内发布的从5人增到10人，其余19人中两次都是5人。</p></div><strong>核对激励 →</strong></a>
+</article>
+<div class="line footrow"><a href="#issues">看已解决和待跟进问题 →</a><a href="#allclasses">查基础1至4班累计数据 →</a></div>
+<footer>第10至12题于12月18日15:19复核。周次按实战选题分组，第5周播放暂含第10、11题，第6周只报告已发生的动作。</footer>
+</div></section>
+<section class="panel" id="ops"><div class="wrap">
+<header class="head"><div><div class="eyebrow">基础 1、2 班　 /　逐周对比</div><h1>第4周发得最多，平均每条播放却最低</h1></div></header>
+<p class="intro">从第3周到第4周，分发从400增至727篇次，播放只增加19.6%。多了一道题，也有少数同学密集分发。蔡嘉淇一人登记126条，占第4周的17.3%。</p>
+<article class="box">
+<div class="line"><h2>六周交付进度</h2><div id="weeklyScope" class="seg"></div></div>
+<div class="table responsive"><table><thead><tr><th>实战周次</th><th>选题</th><th>登记人数</th><th>分发篇次</th><th>已填 / 应回填</th><th>已填播放</th><th>每条平均播放</th></tr></thead><tbody id="weekRows"></tbody></table></div>
+<p class="note">点击前四周可看原周报。每条平均播放只用已回填记录计算。第1周分班只保留汇总，无法分班核实回填数。第5周两班登记含第12题的198条，播放仅看前两题。第6周未见两班分表。</p>
+<div class="hint">第2周，陈淑铃在极氪8X车牌题贡献610,299次播放，占两班全周的59.9%。扣除她在该题的贡献，全周余408,324次，接近第1周的406,657次。</div></article>
+<article class="box"><div class="line"><h2>两个班的差距，在哪一周变小了？</h2><div class="seg" id="weeklyMetric"></div></div>
+<div id="vs"></div><p id="vsExplain" class="note"></p></article>
+<article class="box"><h2>第5周少了哪几个人？</h2>
+<p class="row">第4周36人中，32人在第5周继续登记，30人三题都交。侯家壮、张诗晗、陈昊第4周各有15条登记，第5周三题均未见。2班何芳怡也未见新登记。建议先由莎莎老师核实名单与排期，再由督导安排具体支持。</p>
+<div class="row"><b>第6周　焕新极氪009光辉上市</b><p>12月17日20:35发题，每人至少两个不同方向。12月19日12时前收视频和链接，12月23日24时前收数据。先核入口与交付，播放回收后再评价。</p></div>
+<details><summary>周次与数据来源</summary><p>按发题周归组，跨周补发保留在原题。第1周用原周报，第2至5周取腾讯发布表。第6题有两条蔡嘉淇的记录误标2班，按运营库归入1班，涉及144次播放。登记篇次含待核链接。四班累计来自另一张汇总表，不能叠加。</p></details></article>
+</div></section>
+<section class="panel" id="growth"><div class="wrap">
+<header class="head"><div><div class="eyebrow">基础 1、2 班　 /　学生变化</div><h1>1班的进步有多普遍？</h1></div></header>
+<p class="intro">固定同一批学生和分发量，比较每个人第7至9题与第10至11题的单题平均播放。1班10人中9人提高，2班8人中4人提高。去掉较弱的第9题，1班仍有6人提高。</p>
+<div class="split">
+<article class="box"><h2>樊增文连续两题破万，主力平台换了</h2><div class="row">12月1日，督导和他确认环澳作品的投流链接。第7至9题平均4,880次，第10题26,192次，其中快手22,466次。第11题15,467次，其中抖音10,000次、视频号4,880次。</div><p class="row">两条分别在12月10日和13日发布。14日督导鼓励并提出帮忙扩散。建议请他复盘两条作品开头，核对平台差异及实际投放记录。</p></article>
+<article class="box"><h2>刘政连续三题稳定，柴悦还需观察</h2><div class="row">刘政第9至11题分别为5,099、4,916、4,867次。12月7日获群内点名，14日收到鼓励，17日晚又获点名。第13题需看正式登记和投放结果。</div><p class="row">柴悦第10题22,646次，其中快手20,000次。第11题回到4,861次。建议看她下一题能否在快手之外再做出一条高播放作品。</p></article></div>
+<article class="box"><div class="line"><h2>同样发五个平台，谁提高了？</h2><div class="seg" id="studentScope"></div></div>
+<p class="note">同一人每题五条且平台不同，五题播放均填齐，排除重复链接和早于发题的异常记录。每列为该学生各题五条播放合计。</p>
+<div id="sampleNote" class="hint"></div>
+<div class="table responsive"><table><thead><tr><th>学生</th><th>07</th><th>08</th><th>09</th><th>10</th><th>11</th><th>前三题均值</th><th>近两题均值</th><th>变化</th></tr></thead><tbody id="studentRows"></tbody></table></div>
+<p class="note">这里只比较持续提交、资料完整的学生。各题热度、发布日与投流也会影响播放。均值与变化分别四舍五入。</p></article>
+<article class="box"><h2>蔡嘉淇的变化，能从沟通记录里看到</h2>
+<p class="row">11月30日群里表扬她在张丰毅选题响应快。12月2日督导还在提醒选对投流作品、交齐截图。12月9日她已经主动安排第二天发片，12月12日收到封面反馈后当晚改完发布，到第13题开始主动讨论第二条视频该换什么角度。</p>
+<p class="row">第1至5周她分别登记16、37、34、126、99篇次。第4周126条回填41,356次播放。第5周已有99条登记，但第12题36条尚未回收。下一次沟通可从催进度转向比较不同方向的播放与互动。</p></article>
+<article class="box"><h2>怎样判断沟通起了作用？</h2><p class="row">12月14日督导向9名同学发出鼓励。樊增文、刘政、潘玉青在此之前已有好作品。9人中只有刘政出现在17日晚两班的扶持点名名单。被点名和实际交付需要分开核对。</p><p class="row">下一步把这9人第13题的首次发布日期、方向数、平台数和回填播放，与他们各自前两题对照，再看同期未收到本轮鼓励、此前发布时间相近的同学。现有记录能说明谁在持续进步，不能单独证明私聊带来了多少增量。</p></article>
+</div></section>
+<section class="panel" id="topics"><div class="wrap">
+<header class="head"><div><div class="eyebrow">基础 1、2 班　 /　选题表现</div><h1>哪道题能带动更多同学？</h1></div></header>
+<div class="split"><article class="box"><h2>极氪8X车牌题总量最高，也有多人跑出成绩</h2><p class="row">第4题合计86.86万次，陈淑铃一人占70.3%。剔除她的贡献，其他人仍有25.83万次，另有6人单题破万。值得保留“天价车牌和中国车”的话题角度。</p><p class="row">第11题世界汽车大奖的总播放与第10题接近，但有回填学生的个人播放中位数从4,148升至4,861。选题复盘可同时看姚宇晖和樊增文两种做法。</p></article>
+<article class="box"><h2>央视领克安全偏弱，问题集中在快手</h2><p class="row">第8、9题各有35人登记。第9题快手总播放少67,166次，占两题总差额的49.7%。视频号也少55,483次。两项合计解释90.7%的差额。</p><p class="row">建议对照12月7日群内点评，复看“央视点赞”和普通报道式标题、开头三秒及事故现场素材。先比较同账号同平台作品，不能据此认定安全题材都弱。</p></article></div>
+<article class="box"><div class="line"><h2>第3至12题发布明细</h2><div class="seg" id="topicScope"></div></div>
+<div class="line footrow"><div class="seg" id="order"></div><small>色条按当前排序指标对比</small></div>
+<div class="table responsive"><table><thead><tr><th>选题</th><th>登记人数</th><th>已填 / 登记</th><th>播放合计</th><th>个人中位数</th><th>破万人数</th><th>最高个人占比</th></tr></thead><tbody id="topicRows"></tbody></table></div>
+<p class="note">单题先合并同一学生的跨平台播放，再计算有回填学生的中位数、破万人数和最高个人占比。中位数指排在中间的学生大约获得多少播放。未填不计零，第12题暂不排名。</p>
+<details><summary>可能影响排名的记录</summary><p>第8题6组完全相同链接待核，保留原表登记数。第10、11题韩丹有相同链接，黄海施的5条日期早于发题，陈淑铃与蔡嘉淇分别有短链指向同一作品的疑点。此处用于运营复盘，评奖前应核对原作。</p></details></article>
+<article class="box"><h2>第5周的两个选题，各班优势不同</h2>
+<div class="row"><b>第10题　极氪全球交付突破100万辆</b><p>1班97,387次，2班65,488次。樊增文和柴悦合计48,838次，约占1班这道题的一半。两班212条中已填182条。</p></div>
+<div class="row"><b>第11题　中国车集体入围世界汽车大奖</b><p>1班61,793次，2班99,015次。2班姚宇晖17,025次、白元琴13,116次、李欣12,976次，三人过万。两班170条中已填155条。</p></div>
+<div class="row"><b>第12题　领克900L上市</b><p>1班101条，2班97条，12月18日24时前收数据。第10、11题还差45条播放，<a href="#issues">查看涉及的6人</a>。</p></div>
+</article>
+<article class="box"><h2>第1周两题单列比较</h2><p class="row">智能表选题记录中，迪拜豪车在1班为83,490次、2班108,508次。天价车牌在1班为108,201次、2班165,599次。两班合计从191,998次增至273,800次，增长42.6%。</p><p class="note">第1周原发布明细已不在当前分表，智能表两题合计与周报快照不同，仅在此同源对比。第13题极氪009光辉等待发布登记。</p></article>
+</div></section>
+<section class="panel" id="rewards"><div class="wrap">
+<header class="head"><div><div class="eyebrow">基础 1、2 班　 /　群通知与激励</div><h1>提前说有投流，谁会发得更快？</h1></div></header>
+<p class="intro">第12题有投流预告后，次日结束前发布的人数增加了5人。变化集中在此前获点名的学生。能否带动其他人，以及投流有没有实际到账，还需分别验证。</p>
+<article class="box"><h2>同样30人，第11题和第12题谁动得更快？</h2>
+<p class="row">12月10日第11题发题，群日志未见当晚投流承诺。12月12日第12题有扶持预告，22:14正式发题，当晚发布并转群可获扶持。下表按发题日到次日结束统计，无法精确到小时。</p>
+<div id="speedCompare"></div><p class="note">分组来自12月7日投流机会名单。这11人恰好也是第7题当天发出的全部11人，原本就反应快。第12题当天表内为0人，但当晚群内已有转发与点名，不能按日期列断言无人当晚发布。</p></article>
+<article class="box"><h2>预告、发题和发榜的先后顺序</h2>
+<div class="table responsive"><table><thead><tr><th>群发题日</th><th>选题与群动作</th><th>当天</th><th>至次日</th><th>有效人数</th><th>至次日占比</th></tr></thead><tbody id="timing"></tbody></table></div>
+<p class="note">每人每题只取首个有效发布日期，多平台不重复算人。第10题剔除1人早于发题的日期。第3题41人日期都晚于原截止日，需核实集中补录。第1、2题没有逐人日期，第13题待回收。表内日期不能证明通知发出后几小时完成。</p>
+<div class="hint"><b>明确承诺可能改变首日节奏。</b> 第7题与第8题同为次日截止。第7题提前承诺当晚投流，11人当天发，第8题强调越早越好，7人当天发。到次日两题都是28人，说明差距主要体现在首日。</div></article>
+<article class="box"><h2>发了奖励，下一题会更积极吗？</h2>
+<div class="row"><b>11月30日公布第1周榜单</b><p>在第6、7题均发布的35人中，5名获奖者的当天发布人数从3增至4，其余30人从4增至7。两组都变快，第7题还同时有投流承诺。</p></div>
+<div class="row"><b>12月4日公布第2周榜单</b><p>在第8、9题均发布的34人中，7名获奖者当天发的均为1人，其他27人从6人降到1人。两次发榜后的变化不一致，暂时看不出现金奖能持续提高响应速度。</p></div>
+<div class="row"><b>12月14日公布第3周榜单</b><p>第13题于17日提前预告并点名6人。等本题回收后，可继续看上榜学生是否更早提交、有没有带动首次响应的人。</p></div></article>
+<article class="box"><h2>两班已记现金激励8,800元，覆盖10人</h2>
+<div class="table responsive"><table><thead><tr><th>激励阶段</th><th>1班金额</th><th>2班金额</th><th>获奖人数</th><th>1班投流</th><th>2班投流</th></tr></thead><tbody id="money"></tbody></table></div>
+<p class="row">1班3人获奖，2班7人获奖。蔡嘉淇连续三周获卷王之星，陈淑铃连续三周获爆款之星，两人又各获月度之星，合计占两班激励的48.9%。第4周栏目前只记月奖，不能据此判断周奖已经结算。</p>
+<p class="row">投流共20次，覆盖13人。1班5次覆盖5人，2班15次覆盖8人。6人同时获得过现金奖和投流。两班获得任一种激励的共有17人。群里点名、提交链接、表内登记要分别核对。</p>
+<div class="hint"><b>下一步建议</b>　保持原有奖项，另统计“首次当天发布人数”。接下来两道截止时长接近的题，记录预告时间、首次发布时刻、群内转发、实际投放和发布24小时播放。先看过去未获点名的19人有没有增加，再决定是否扩大时效激励。</div>
+</article><footer>来源　腾讯运营库「数据激励」基础班、发布数据表、两班群通知日志。投流次数按运营库记录，缺少逐条投放时间与费用，暂不估算投流回报。</footer>
+</div></section>
+
+<section class="panel" id="allclasses"><div class="wrap">
+<header class="head"><div><div class="eyebrow">总编室周会　/　基础 1–4 班</div><h1>基础1至4班累计对比</h1></div><div class="date">2026 年 12 月 18 日　·　累计数据</div></header>
 <div class="tiles six">
 <div><small>学生人数</small><b>80</b></div><div><small>原创作品</small><b>772</b></div><div><small>分发篇次</small><b class="blue">4,223</b></div><div><small>累计曝光</small><b class="blue">4,114,910</b></div><div><small>投流次数</small><b>44</b></div><div><small>已发激励（元）</small><b>14,100</b></div>
 </div>
 <div class="cards">
 <a href="#ops"><b>1、2班贡献 58.6% 曝光</b>两班共分发 2,233 篇次，占四班的 52.9%。1班分发最多，2班曝光最高。</a>
-<a href="#ops"><b>30 人连续完成三题登记</b>第10、11题已回填 337 条播放数据，另有 45 条待核。第12题已登记 198 条。</a>
+<a href="#topics"><b>30 人连续完成三题登记</b>第10、11题已回填 337 条播放数据，另有 45 条待核。第12题已登记 198 条。</a>
 <a href="#issues"><b>7 人待核实平台状态</b>核对平台恢复和替代投放结果。12月18日晚收第12题数据，19日中午收第13题链接。</a>
 </div>
 <article class="box"><div class="line"><h2>四班累计表现</h2><span class="note">智能表汇总　·　横条按本列最高值对比</span></div>
@@ -87,37 +190,12 @@ table:has(#compare) thead,table:has(#recent) thead{display:none}
 <svg id="chart" role="img" aria-label="四班按选题的播放走势，可用下方选题菜单读取精确值"></svg>
 <div id="readout"><select id="pick" aria-label="选择要对比的选题"></select><span></span><span></span><span></span><span></span></div>
 <p class="note">横轴为选题编号。点选图例可隐藏班级，点选折线区域可查看该题数据。断点表示尚未回收或智能表缺项。第12题正在回收，暂不画零值。</p>
-<details><summary>为什么分题播放和累计曝光不能直接相加？</summary><p>累计曝光来自智能表的学生汇总，折线取自同表的选题记录，两处更新进度不同。例如第10题的2班在折线中缺数，发布明细已回填 65,488 次播放。两班最新进度以<a href="#ops">发布明细</a>为准，不叠加到四班累计。</p></details>
+<details><summary>为什么分题播放和累计曝光不能直接相加？</summary><p>累计曝光来自智能表的学生汇总，折线取自同表的选题记录，两处更新进度不同。例如第10题的2班在折线中缺数，发布明细已回填 65,488 次播放。两班最新进度以<a href="#topics">发布明细</a>为准，不叠加到四班累计。</p></details>
 </article>
-<footer>来源　腾讯智能表 · 基础班学生情况及选题记录　｜　周会快照独立于运营日历更新</footer>
-</div></section>
-<section class="panel" id="ops"><div class="wrap">
-<header class="head"><div><div class="eyebrow">发布明细　/　基础 1、2 班</div><h1>选题交付与数据回收</h1></div><div class="date">2026 年 12 月 18 日　13:36 导出</div></header>
-<div class="tiles"><div><small>连续三题登记</small><b>30 / 32 人</b></div><div><small>第10、11题回填率</small><b class="blue">88.2%</b></div><div><small>两题已填播放</small><b class="blue">323,683</b></div></div>
-<article class="box">
-<div class="line"><h2>近期选题进度</h2><div class="legend" id="scope"><button data-c="0">合计</button><button data-c="1">基础1班</button><button data-c="2">基础2班</button></div></div>
-<div class="table"><table aria-label="近期选题数据"><thead><tr><th>选题</th><th>人数</th><th>登记篇次</th><th>回填条数</th><th>回填率</th><th>播放合计</th><th>合计破万人数</th></tr></thead><tbody id="recent"></tbody></table></div>
-<div id="perform"></div>
-<div class="hint"><b>第13题　焕新极氪009光辉上市</b><br>12月17日晚发布。每人至少完成两个不同方向的视频，12月19日 12:00 前交视频和链接，12月23日 24:00 前回填数据。导出时未见两班分表，需先核对提报入口。</div>
-</article>
-<div class="split">
-<article class="box"><h2>本周执行重点</h2>
-<div class="row"><b>12月14日　第三周激励公布</b><p>围绕剪辑节奏、封面和开头三秒做作品反馈，同题多作要拉开选题角度。</p></div>
-<div class="row"><b>12月16日　合并催收第10、11题</b><p>第10题仍有30条未填，第11题还有15条。由运营先核对截图与表内记录，再逐人补齐。</p><a href="#issues">查看6人回填清单 →</a></div>
-<div class="row"><b>12月17日至18日　跟进两次上市选题</b><p>第13题补充发布会素材，提醒从内饰、座椅等细节呈现豪华感，减少未经授权的人物镜头。18日 09:57 已提醒第12题回收。</p></div>
-</article>
-<article class="box"><h2>前四周交付回看</h2>
-<div class="table"><table><thead><tr><th>周次</th><th>人数</th><th>登记</th><th>已填</th><th>播放</th></tr></thead><tbody id="weeks"></tbody></table></div>
-<p>第二周播放超过百万，陈淑铃在极氪8X车牌选题合计贡献 610,299 次播放。第四周登记篇次增加，参与人数从第三周的38人降至36人，企业评分仍待回收。</p>
-<p class="note">点击周次查看对应周报。周度人数按各周登记统计，同一学生跨周会重复出现。</p></article>
-</div>
-<article class="box"><h2>数据口径与待核记录</h2>
-<p class="row">按姓名和题号统计参与人数，按发布表登记行数统计篇次，跨平台播放按同一学生同一选题加总。仅数字计入回填，空白和斜线暂不计入播放。回填率为已填播放条数除以登记篇次。第12题单列，尚未到期。</p>
-<p class="row">保留原表记录，合计含待核重复项。韩丹第10、11题有相同链接，陈淑铃第10题和蔡嘉淇第11题存在不同短链指向同一作品的情况。黄海施第10题的5条日期早于发题时间。评奖前需核对作品和日期。</p>
-</article><footer>来源　腾讯文档 · 二期基础班链接及数据表，第一至四周看板、两班群通知　｜　分题明细与四班累计各自统计</footer>
+<footer>人数沿用智能表卡片。学生明细有100条，含已退出记录，累计产出不可直接除以80作为在营人均。来源　腾讯智能表 · 基础班学生情况及选题记录　｜　周会快照独立于运营日历更新</footer>
 </div></section>
 <section class="panel" id="issues"><div class="wrap">
-<header class="head"><div><div class="eyebrow">沟通复盘　/　基础 1、2 班</div><h1>已解决问题与待跟进清单</h1></div><div class="date">截至 2026 年 12 月 18 日上午　·　回填数据取自 13:36</div></header>
+<header class="head"><div><div class="eyebrow">沟通复盘　/　基础 1、2 班</div><h1>已解决问题与待跟进清单</h1></div><div class="date">沟通核至 12 月 18 日上午　·　回填于 15:19 复核</div></header>
 <div class="tiles"><div><small>已核对会话</small><b>44 份</b></div><div><small>12月14日鼓励</small><b class="green">9 人</b></div><div><small>平台待复核</small><b class="amber">7 人</b></div></div>
 <article class="box"><h2>沟通进展</h2>
 <div class="row"><b>12月14日　作品反馈与鼓励</b><p>樊增文、阮玉洁、刘政、潘玉青、王子依、李亚楠、王怡龙、何芳怡、李睿之。</p></div>
@@ -2366,7 +2444,7 @@ run();
 </html>"><iframe title="视频号扫码观看" srcdoc="" loading="lazy"></iframe></div>
 </main>
 <script>
-const D={"topics": [[{"n": 32, "posts": 212, "fill": 182, "pv": 162875, "missing": {"孙语悦": 5, "王源源": 5, "侯博": 5, "王怡龙": 5, "聂明辉": 5, "王姝懿": 5}, "top": [["樊增文", 26192], ["柴悦", 22646], ["陈淑铃", 15255]], "high": 5}, {"n": 14, "posts": 110, "fill": 100, "pv": 97387, "missing": {"孙语悦": 5, "王源源": 5}, "top": [["樊增文", 26192], ["柴悦", 22646], ["黄旭城", 10487]], "high": 3}, {"n": 18, "posts": 102, "fill": 82, "pv": 65488, "missing": {"侯博": 5, "王怡龙": 5, "聂明辉": 5, "王姝懿": 5}, "top": [["陈淑铃", 15255], ["黄海施", 13925], ["李欣", 7878]], "high": 2}], [{"n": 30, "posts": 170, "fill": 155, "pv": 160808, "missing": {"孙语悦": 5, "王源源": 5, "王怡龙": 5}, "top": [["姚宇晖", 17025], ["樊增文", 15467], ["白元琴", 13116]], "high": 4}, {"n": 14, "posts": 83, "fill": 73, "pv": 61793, "missing": {"孙语悦": 5, "王源源": 5}, "top": [["樊增文", 15467], ["蔡嘉淇", 9285], ["潘玉青", 6759]], "high": 1}, {"n": 16, "posts": 87, "fill": 82, "pv": 99015, "missing": {"王怡龙": 5}, "top": [["姚宇晖", 17025], ["白元琴", 13116], ["李欣", 12976]], "high": 3}], [{"n": 30, "posts": 198, "fill": 0, "pv": null, "top": [], "high": 0}, {"n": 14, "posts": 101, "fill": 0, "pv": null, "top": [], "high": 0}, {"n": 16, "posts": 97, "fill": 0, "pv": null, "top": [], "high": 0}]], "all3": 30, "unique": 32, "classes": [[750464, 1145, 5, 3200], [1660821, 1088, 15, 5600], [916458, 995, 12, 3200], [787167, 995, 12, 2100]], "trend": [["入营", "领克03+ TCR耐力赛", 61190, 86074, 61644, 75440], ["01", "迪拜豪车租赁", 83490, 108508, 70819, 79749], ["02", "天价车牌挂中国车", 108201, 165599, 115822, 122634], ["03", "领克17项安全测试", 65558, 84449, 46992, 54608], ["04", "极氪8X中东10号车牌", 109724, 758892, 86732, 110362], ["05", "澳洲车主环澳挑战", 73329, 132173, 70253, 56800], ["06", "张丰毅下单极氪9X", 92415, 70055, 141370, 58802], ["07", "吉利“四大百万”", 50330, 66001, 61087, 68142], ["08", "特斯拉铁粉体验中国车", 86387, 143094, 232901, 105646], ["09", "央视报道领克10安全", 43981, 50222, 35606, 54984], ["10", "极氪全球交付突破100万辆", 97387, null, 11487, 29565], ["11", "中国车集体入围世界汽车大奖", 61793, 99015, 5286, null], ["12", "领克900L上市", null, null, null, null]], "weeks": [[46, 447, 379, 406657], [41, 442, 437, 1018623], [38, 400, 388, 367972], [36, 727, 677, 440015]]}, $=id=>document.getElementById(id), num=n=>n==null?'待回收':n.toLocaleString('en-US');
+const D={"topics": [[{"n": 32, "posts": 212, "fill": 182, "pv": 162875, "missing": {"孙语悦": 5, "王源源": 5, "侯博": 5, "王怡龙": 5, "聂明辉": 5, "王姝懿": 5}, "top": [["樊增文", 26192], ["柴悦", 22646], ["陈淑铃", 15255]], "high": 5}, {"n": 14, "posts": 110, "fill": 100, "pv": 97387, "missing": {"孙语悦": 5, "王源源": 5}, "top": [["樊增文", 26192], ["柴悦", 22646], ["黄旭城", 10487]], "high": 3}, {"n": 18, "posts": 102, "fill": 82, "pv": 65488, "missing": {"侯博": 5, "王怡龙": 5, "聂明辉": 5, "王姝懿": 5}, "top": [["陈淑铃", 15255], ["黄海施", 13925], ["李欣", 7878]], "high": 2}], [{"n": 30, "posts": 170, "fill": 155, "pv": 160808, "missing": {"孙语悦": 5, "王源源": 5, "王怡龙": 5}, "top": [["姚宇晖", 17025], ["樊增文", 15467], ["白元琴", 13116]], "high": 4}, {"n": 14, "posts": 83, "fill": 73, "pv": 61793, "missing": {"孙语悦": 5, "王源源": 5}, "top": [["樊增文", 15467], ["蔡嘉淇", 9285], ["潘玉青", 6759]], "high": 1}, {"n": 16, "posts": 87, "fill": 82, "pv": 99015, "missing": {"王怡龙": 5}, "top": [["姚宇晖", 17025], ["白元琴", 13116], ["李欣", 12976]], "high": 3}], [{"n": 30, "posts": 198, "fill": 0, "pv": null, "top": [], "high": 0}, {"n": 14, "posts": 101, "fill": 0, "pv": null, "top": [], "high": 0}, {"n": 16, "posts": 97, "fill": 0, "pv": null, "top": [], "high": 0}]], "all3": 30, "unique": 32, "classes": [[750464, 1145, 5, 3200], [1660821, 1088, 15, 5600], [916458, 995, 12, 3200], [787167, 995, 12, 2100]], "trend": [["入营", "领克03+ TCR耐力赛", 61190, 86074, 61644, 75440], ["01", "迪拜豪车租赁", 83490, 108508, 70819, 79749], ["02", "天价车牌挂中国车", 108201, 165599, 115822, 122634], ["03", "领克17项安全测试", 65558, 84449, 46992, 54608], ["04", "极氪8X中东10号车牌", 109724, 758892, 86732, 110362], ["05", "澳洲车主环澳挑战", 73329, 132173, 70253, 56800], ["06", "张丰毅下单极氪9X", 92415, 70055, 141370, 58802], ["07", "吉利“四大百万”", 50330, 66001, 61087, 68142], ["08", "特斯拉铁粉体验中国车", 86387, 143094, 232901, 105646], ["09", "央视报道领克10安全", 43981, 50222, 35606, 54984], ["10", "极氪全球交付突破100万辆", 97387, null, 11487, 29565], ["11", "中国车集体入围世界汽车大奖", 61793, 99015, 5286, null], ["12", "领克900L上市", null, null, null, null]], "weeks": [[46, 447, 379, 406657], [41, 442, 437, 1018623], [38, 400, 388, 367972], [36, 727, 677, 440015]], "analysis": {"weeks": [[{"n": 46, "posts": 447, "pv": 406657, "fill": 379, "base": 447}, {"n": 41, "posts": 442, "fill": 437, "pv": 1018623, "mean": 2331, "med": 240, "people": 41, "mid": 9375, "top": 616267, "hit": 19, "early": 0, "nextday": 0, "valid": 41, "late": 41, "base": 442}, {"n": 38, "posts": 400, "fill": 388, "pv": 367972, "mean": 948, "med": 221.5, "people": 36, "mid": 7258.0, "top": 41788, "hit": 10, "early": 0, "nextday": 0, "valid": 38, "late": 38, "base": 400}, {"n": 36, "posts": 727, "fill": 677, "pv": 440015, "mean": 650, "med": 134, "people": 33, "mid": 10761, "top": 54537, "hit": 19, "early": 0, "nextday": 0, "valid": 36, "late": 36, "base": 727}, {"n": 32, "posts": 580, "fill": 337, "pv": 323683, "mean": 960, "med": 155, "people": 27, "mid": 9176, "top": 41659, "hit": 11, "early": 0, "nextday": 0, "valid": 32, "late": 32, "base": 382}], [{"n": 24, "posts": 232, "pv": 167279, "fill": null, "base": 232}, {"n": 21, "posts": 232, "fill": 227, "pv": 175282, "mean": 772, "med": 135, "people": 21, "mid": 6993, "top": 23749, "hit": 7, "early": 0, "nextday": 0, "valid": 21, "late": 21, "base": 232}, {"n": 19, "posts": 201, "fill": 189, "pv": 165888, "mean": 878, "med": 160, "people": 17, "mid": 7291, "top": 37854, "hit": 3, "early": 0, "nextday": 0, "valid": 19, "late": 19, "base": 201}, {"n": 17, "posts": 371, "fill": 356, "pv": 180698, "mean": 508, "med": 127.5, "people": 16, "mid": 9628.5, "top": 41356, "hit": 8, "early": 0, "nextday": 0, "valid": 17, "late": 17, "base": 371}, {"n": 14, "posts": 294, "fill": 173, "pv": 159180, "mean": 920, "med": 141, "people": 12, "mid": 9645.0, "top": 41659, "hit": 5, "early": 0, "nextday": 0, "valid": 14, "late": 14, "base": 193}], [{"n": 22, "posts": 215, "pv": 239378, "fill": null, "base": 215}, {"n": 20, "posts": 210, "fill": 210, "pv": 843341, "mean": 4016, "med": 314.5, "people": 20, "mid": 10525.5, "top": 616267, "hit": 12, "early": 0, "nextday": 0, "valid": 20, "late": 20, "base": 210}, {"n": 19, "posts": 199, "fill": 199, "pv": 202084, "mean": 1015, "med": 326, "people": 19, "mid": 6774, "top": 41788, "hit": 7, "early": 0, "nextday": 0, "valid": 19, "late": 19, "base": 199}, {"n": 19, "posts": 356, "fill": 321, "pv": 259317, "mean": 808, "med": 141, "people": 17, "mid": 10906, "top": 54537, "hit": 11, "early": 0, "nextday": 0, "valid": 19, "late": 19, "base": 356}, {"n": 18, "posts": 286, "fill": 164, "pv": 164503, "mean": 1003, "med": 178.0, "people": 15, "mid": 9063, "top": 23022, "hit": 6, "early": 0, "nextday": 0, "valid": 18, "late": 18, "base": 189}]], "topics": [[{"n": 41, "posts": 221, "fill": 216, "pv": 150007, "mean": 694, "med": 133.5, "people": 40, "mid": 3915.5, "top": 10428, "hit": 1, "early": 0, "nextday": 0, "valid": 41, "late": 41}, {"n": 40, "posts": 221, "fill": 221, "pv": 868616, "mean": 3930, "med": 313, "people": 40, "mid": 5626.5, "top": 610299, "hit": 7, "early": 6, "nextday": 29, "valid": 40, "late": 11}, {"n": 38, "posts": 198, "fill": 190, "pv": 205502, "mean": 1082, "med": 286.0, "people": 36, "mid": 4045.5, "top": 32774, "hit": 5, "early": 2, "nextday": 9, "valid": 38, "late": 9}, {"n": 36, "posts": 202, "fill": 198, "pv": 162470, "mean": 821, "med": 186.0, "people": 35, "mid": 3804, "top": 33151, "hit": 1, "early": 7, "nextday": 25, "valid": 36, "late": 11}, {"n": 35, "posts": 200, "fill": 185, "pv": 116331, "mean": 629, "med": 148, "people": 32, "mid": 3626.5, "top": 8170, "hit": 0, "early": 11, "nextday": 28, "valid": 35, "late": 7}, {"n": 35, "posts": 286, "fill": 271, "pv": 229481, "mean": 847, "med": 173, "people": 33, "mid": 4112, "top": 41426, "hit": 7, "early": 7, "nextday": 28, "valid": 35, "late": 7}, {"n": 35, "posts": 241, "fill": 221, "pv": 94203, "mean": 426, "med": 49, "people": 31, "mid": 2115, "top": 12240, "hit": 1, "early": 2, "nextday": 23, "valid": 35, "late": 12}, {"n": 32, "posts": 212, "fill": 182, "pv": 162875, "mean": 895, "med": 140.5, "people": 26, "mid": 4147.5, "top": 26192, "hit": 5, "early": 0, "nextday": 15, "valid": 31, "late": 6}, {"n": 30, "posts": 170, "fill": 155, "pv": 160808, "mean": 1037, "med": 230, "people": 27, "mid": 4861, "top": 17025, "hit": 4, "early": 0, "nextday": 10, "valid": 30, "late": 7}, {"n": 30, "posts": 198, "fill": 0, "pv": null, "mean": null, "med": null, "people": 0, "mid": null, "top": null, "hit": 0, "early": 0, "nextday": 15, "valid": 30, "late": 1}], [{"n": 21, "posts": 116, "fill": 111, "pv": 65558, "mean": 591, "med": 78, "people": 20, "mid": 3561.5, "top": 6264, "hit": 0, "early": 0, "nextday": 0, "valid": 21, "late": 21}, {"n": 20, "posts": 116, "fill": 116, "pv": 109724, "mean": 946, "med": 225.5, "people": 20, "mid": 4605.5, "top": 20947, "hit": 2, "early": 3, "nextday": 14, "valid": 20, "late": 6}, {"n": 19, "posts": 96, "fill": 88, "pv": 73329, "mean": 833, "med": 187.5, "people": 17, "mid": 3714, "top": 18396, "hit": 1, "early": 1, "nextday": 5, "valid": 19, "late": 5}, {"n": 17, "posts": 105, "fill": 101, "pv": 92559, "mean": 916, "med": 147, "people": 16, "mid": 3990.0, "top": 33151, "hit": 1, "early": 3, "nextday": 11, "valid": 17, "late": 6}, {"n": 17, "posts": 98, "fill": 93, "pv": 50330, "mean": 541, "med": 127, "people": 16, "mid": 3380.5, "top": 5632, "hit": 0, "early": 4, "nextday": 13, "valid": 17, "late": 4}, {"n": 17, "posts": 139, "fill": 134, "pv": 86387, "mean": 645, "med": 162.5, "people": 16, "mid": 3829.5, "top": 26262, "hit": 2, "early": 3, "nextday": 12, "valid": 17, "late": 5}, {"n": 17, "posts": 134, "fill": 129, "pv": 43981, "mean": 341, "med": 58, "people": 16, "mid": 1834.5, "top": 12240, "hit": 1, "early": 0, "nextday": 11, "valid": 17, "late": 6}, {"n": 14, "posts": 110, "fill": 100, "pv": 97387, "mean": 974, "med": 134.5, "people": 12, "mid": 4600.0, "top": 26192, "hit": 3, "early": 0, "nextday": 8, "valid": 14, "late": 2}, {"n": 14, "posts": 83, "fill": 73, "pv": 61793, "mean": 846, "med": 189, "people": 12, "mid": 4847.0, "top": 15467, "hit": 1, "early": 0, "nextday": 4, "valid": 14, "late": 4}, {"n": 14, "posts": 101, "fill": 0, "pv": null, "mean": null, "med": null, "people": 0, "mid": null, "top": null, "hit": 0, "early": 0, "nextday": 5, "valid": 14, "late": 1}], [{"n": 20, "posts": 105, "fill": 105, "pv": 84449, "mean": 804, "med": 275, "people": 20, "mid": 4037.0, "top": 10428, "hit": 1, "early": 0, "nextday": 0, "valid": 20, "late": 20}, {"n": 20, "posts": 105, "fill": 105, "pv": 758892, "mean": 7228, "med": 423, "people": 20, "mid": 6050.0, "top": 610299, "hit": 5, "early": 3, "nextday": 15, "valid": 20, "late": 5}, {"n": 19, "posts": 102, "fill": 102, "pv": 132173, "mean": 1296, "med": 349.0, "people": 19, "mid": 5233, "top": 32774, "hit": 4, "early": 1, "nextday": 4, "valid": 19, "late": 4}, {"n": 19, "posts": 97, "fill": 97, "pv": 69911, "mean": 721, "med": 238, "people": 19, "mid": 3477, "top": 9014, "hit": 0, "early": 4, "nextday": 14, "valid": 19, "late": 5}, {"n": 18, "posts": 102, "fill": 92, "pv": 66001, "mean": 717, "med": 182.0, "people": 16, "mid": 3883.0, "top": 8170, "hit": 0, "early": 7, "nextday": 15, "valid": 18, "late": 3}, {"n": 18, "posts": 147, "fill": 137, "pv": 143094, "mean": 1044, "med": 198, "people": 17, "mid": 5127, "top": 41426, "hit": 5, "early": 4, "nextday": 16, "valid": 18, "late": 2}, {"n": 18, "posts": 107, "fill": 92, "pv": 50222, "mean": 546, "med": 38.5, "people": 15, "mid": 3411, "top": 9670, "hit": 0, "early": 2, "nextday": 12, "valid": 18, "late": 6}, {"n": 18, "posts": 102, "fill": 82, "pv": 65488, "mean": 799, "med": 158.0, "people": 14, "mid": 3019.5, "top": 15255, "hit": 2, "early": 0, "nextday": 7, "valid": 17, "late": 4}, {"n": 16, "posts": 87, "fill": 82, "pv": 99015, "mean": 1208, "med": 263.5, "people": 15, "mid": 5036, "top": 17025, "hit": 3, "early": 0, "nextday": 6, "valid": 16, "late": 3}, {"n": 16, "posts": 97, "fill": 0, "pv": null, "mean": null, "med": null, "people": 0, "mid": null, "top": null, "hit": 0, "early": 0, "nextday": 10, "valid": 16, "late": 0}]], "paired": [[1, "冯婧尧", 3744, 1986, 1861, 3705, 1869], [1, "刘政", 3396, 2266, 5099, 4916, 4867], [1, "柴悦", 4705, 6604, 3086, 22646, 4861], [1, "樊增文", 5632, 4112, 4896, 26192, 15467], [1, "潘玉青", 5027, 8475, 1289, 5496, 6759], [1, "王子依", 2210, 2876, 946, 3983, 1517], [1, "王钊冉", 1476, 1529, 251, 668, 4099], [1, "许忠果", 3365, 10318, 1808, 3515, 4833], [1, "阮玉洁", 690, 3872, 176, 3547, 589], [1, "黄旭城", 1999, 1702, 1165, 10487, 2424], [2, "唐佳惠", 1869, 5456, 1850, 1695, 4065], [2, "姚宇晖", 4688, 1003, 587, 1326, 17025], [2, "李亚楠", 4223, 3928, 4593, 4945, 4231], [2, "李欣", 5192, 3753, 3642, 7878, 12976], [2, "李睿之", 3840, 3100, 2165, 2028, 3885], [2, "林俊佩", 3609, 12280, 3555, 835, 1952], [2, "武怡坤", 1075, 4008, 861, 951, 681], [2, "王玉佳", 3644, 4288, 1933, 4011, 4793]], "pay": [[[0, 1, 0], [300, 3, 1]], [[600, 3, 2], [1500, 4, 3]], [[900, 0, 2], [2100, 1, 5]], [[900, 1, 2], [900, 4, 2]], [[800, 0, 1], [800, 3, 1]]]}}, $=id=>document.getElementById(id), num=n=>n==null?'待回收':n.toLocaleString('en-US');
 const colors=['#245ed1','#008673','#c17800','#8951c9'];
 const dot=i=>'<i class="dot" style="--c:'+colors[i]+'"></i>';
 const cell=(n,i,k)=>'<td><div class="measure"><span class="bar"><i style="--c:'+colors[i]+';width:'+100*n/Math.max(...D.classes.map(x=>x[k]))+'%"></i></span><b>'+num(n)+'</b></div></td>';
@@ -2395,21 +2473,58 @@ function draw(){
 chart.style.cursor='crosshair';
 chart.onpointerdown=chart.onpointermove=e=>{if(e.type==='pointermove'&&e.pointerType!=='mouse')return;const r=chart.getBoundingClientRect(),j=Math.max(0,Math.min(12,Math.round(12*(e.clientX-r.left-42)/(r.width-58))));if(+pick.value!==j){pick.value=j;draw()}};
 pick.onchange=draw;new ResizeObserver(draw).observe(chart);
-function renderScope(c){
- [...$('scope').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===c));
- $('scope').querySelectorAll('button').forEach(b=>{b.style.textDecoration='none';b.style.opacity=1;b.style.background=+b.dataset.c===c?'#dfeaff':'#f6f8fc'});
- $('recent').innerHTML=D.topics.map((t,i)=>{let d=t[c];return '<tr><td>'+(10+i)+' · '+['极氪百万交付','世界汽车大奖','领克900L'][i]+'</td><td>'+d.n+'</td><td>'+d.posts+'</td><td>'+d.fill+' 条</td><td>'+(d.fill?(100*d.fill/d.posts).toFixed(1)+'%':'回收中')+'</td><td><b>'+num(d.pv)+'</b></td><td>'+(d.fill?d.high:'—')+'</td></tr>'}).join('');
- labelCells('recent');
- $('perform').innerHTML=D.topics.map((t,i)=>{let d=t[c];return '<div class="row"><b>'+D.trend[10+i][1]+'</b><p>'+(i===2?'12月18日 24:00 前收数据，导出时播放列尚未回填。':'已回填的跨平台播放合计较高的同学有'+d.top.slice(0,2).map(([n,v])=>n+' '+num(v)).join('　')+'。还有 '+(d.posts-d.fill)+' 条待核。')+'</p></div>'}).join('');
-}
-[...$('scope').children].forEach((b,i)=>b.onclick=()=>renderScope(i));renderScope(0);
-$('weeks').innerHTML=D.weeks.map((w,i)=>'<tr><td><a href="#t'+(i+1)+'">第'+(i+1)+'周 ↗</a></td>'+w.map(n=>'<td>'+num(n)+'</td>').join('')+'</tr>').join('');
 function labelCells(id){
  const rows=$(id),headers=rows.closest('table').querySelectorAll('th');
  rows.querySelectorAll('tr').forEach(r=>[...r.children].forEach((td,i)=>td.dataset.label=headers[i].textContent));
 }
 labelCells('compare');
+const X=D.analysis, fmt=v=>v==null?'—':num(Math.round(v)), pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'—';
+const titles=['入营','迪拜豪车','天价车牌','领克安全测试','极氪8X车牌','一人一狗环澳','张丰毅购车','四大百万','特斯拉车主来华','央视领克安全','极氪百万交付','世界汽车大奖','领克900L'];
+const classLabels=['两班合计','1班','2班'];
+function controls(id,labels,fn){
+ const root=$(id);
+ root.innerHTML=labels.map(v=>'<button>'+v+'</button>').join('');
+ const choose=i=>{[...root.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fn(i)};
+ [...root.children].forEach((b,i)=>b.onclick=()=>choose(i));choose(0);
+}
+function rows(id,data){
+ $(id).innerHTML=data.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');labelCells(id);
+}
+const miniBar=(v,max,c=0)=>'<div class="meter"><i style="background:'+colors[c]+';width:'+100*v/max+'%"></i></div>';
+$('overviewBars').innerHTML=X.weeks[0].map((v,i)=>'<div><b>'+v.n+'</b><i style="height:'+v.n*1.25+'px"></i><small>第'+(i+1)+'周</small></div>').join('');
+controls('weeklyScope',classLabels,c=>{
+ const body=X.weeks[c].map((v,i)=>[i<4?'<a href="#t'+(i+1)+'">第'+(i+1)+'周 ↗</a>':'第5周',['01–02','03–04','05–06','07–09','10–12'][i],v.n,v.posts,v.fill?v.fill+' / '+v.base:'未分班',fmt(v.pv),v.fill?fmt(v.pv/v.fill):'—']);
+ body.push(['第6周','13 起','待交','—','—','待收','—']);rows('weekRows',body);
+});
+function comparebars(title,left,right,max,ltext,rtext){
+ return '<div class="compareline"><b>'+title+'</b><div>'+miniBar(left,max)+miniBar(right,max,1)+'</div><div class="values"><b class="blue">'+ltext+'</b><b class="green">'+rtext+'</b></div></div>';
+}
+function keypair(a,b){return '<div class="keypair"><b class="blue">'+dot(0)+a+'</b><b class="green">'+dot(1)+b+'</b></div>'}
+controls('weeklyMetric',['播放','登记人数','分发篇次'],i=>{
+ const field=['pv','n','posts'][i],maximum=Math.max(...X.weeks.slice(1).flat().map(s=>s[field]));
+ $('vs').innerHTML=keypair('1班','2班')+X.weeks[1].map((v,j)=>{const a=v[field],b=X.weeks[2][j][field];return comparebars('第'+(j+1)+'周'+(j===4&&!i?' *':''),a,b,maximum,num(a),num(b))}).join('');
+ $('vsExplain').textContent=['* 第5周前两题仅差5,323次，1班173条已填，2班164条已填，条均分别为920和1,003次。1班樊增文和柴悦合计贡献43.5%，仍依赖少数作品。','1班每周人数均下降，第5周比第1周少10人。2班同期少4人。','第4周起每周三题。1班第4周371条中蔡嘉淇登记126条，第5周294条中她登记99条。'][i]
+});
+controls('studentScope',['1班','2班'],i=>{
+ const list=X.paired.filter(r=>r[0]===i+1).map(([c,n,a,b,d,e,f])=>{let before=(a+b+d)/3,after=(e+f)/2;return {n,vs:[a,b,d,e,f],before,after,delta:after-before}}).sort((a,b)=>b.delta-a.delta);
+ $('sampleNote').textContent=i?'8人中4人提高。李欣两题合计20,854次，姚宇晖第11题达到17,025次。':'10人中9人提高。去掉樊增文和柴悦，其余8人中仍有7人提高。';
+ rows('studentRows',list.map(r=>[r.n,...r.vs.map(fmt),fmt(r.before),fmt(r.after),'<b class="'+(r.delta>0?'green':'amber')+'">'+(r.delta>0?'+':'')+fmt(r.delta)+'</b>']))
+});
+let tc=0,sortIdx=0;
+function topicView(){
+ const field=['pv','mid','hit'][sortIdx],all=X.topics[tc].map((s,i)=>({...s,t:i+3})),max=Math.max(...all.map(s=>s[field]));
+ rows('topicRows',all.sort((a,b)=>(b.pv!=null)-(a.pv!=null)||b[field]-a[field]||b.pv-a.pv).map(s=>[String(s.t).padStart(2,'0')+'　'+titles[s.t]+(s.pv?miniBar(s[field],max,tc===2?1:0):''),s.n,s.fill+' / '+s.posts,fmt(s.pv),fmt(s.mid),s.pv?s.hit:'—',pct(s.top,s.pv)]));
+}
+controls('topicScope',classLabels,i=>{tc=i;topicView()});
+controls('order',['按总播放','按个人中位数','按破万人数'],i=>{sortIdx=i;topicView()});
+$('speedCompare').innerHTML=keypair('第11题 · 世界汽车大奖','第12题 · 领克900L')+comparebars('曾点名',5/11,10/11,1,'5/11 · 45%','10/11 · 91%')+comparebars('其他人',5/19,5/19,1,'5/19 · 26%','5/19 · 26%');
+const dates=['11/18','11/21','11/25','11/28','12/01','12/03','12/05','12/08','12/10','12/12'];
+const notices=['截止日提示择优投流','未见当日快发激励','公布入营榜单','当晚发布转群可获投流','前日预告，承诺当晚投流','越早、多平台更有利评奖','次日补发素材','发题并补充素材','发题后动员点赞','预告投流，22:14发题'];
+rows('timing',X.topics[0].map((s,i)=>[dates[i],titles[i+3]+'<small class="sub">'+notices[i]+'</small>',s.early,s.nextday,s.valid,pct(s.nextday,s.valid)]));
+rows('money',X.pay.map(([a,b],i)=>[['入营','第1周','第2周','第3周','第4周栏 · 月奖'][i],num(a[0]),num(b[0]),a[2]+b[2],a[1],b[1]]).concat([['合计（人数去重）','3,200','5,600',10,5,15]]));
+
 const pending=[
+['第5周未见登记','侯家壮、张诗晗、陈昊、何芳怡','第4周有登记，第5周三题未见。','先核实是否漏填、名单变动或排期冲突，再决定是否需要协助。'],
 ['平台恢复与重剪','聂明辉、焦景轩','聂明辉需核对去除人物正脸后的两条重剪作品及抖音投放，焦景轩需确认相似内容调整后能否正常发布、投放。','优先由莎莎老师确认账号状态，督导再验收新链接。'],
 ['替代投放是否生效','白元琴、陈淑铃','白元琴改填抖音，陈淑铃已分别提交视频号和抖音。实际审核及投放结果未确认。','投放同事按作品核对通过状态和投放记录。'],
 ['上一轮账号问题','阮玉洁、孙语悦、王玉佳','尚未见三人的账号或作品恢复确认。孙语悦已收到新投放表，仍需单独确认账号状态。','由莎莎老师先确认，督导回收可正常发布的作品链接。'],
@@ -2446,7 +2561,8 @@ function show(){
  $('mobile').value=id;const panel=$(id),f=panel.querySelector('iframe');
  if(f&&!f.getAttribute('srcdoc'))f.setAttribute('srcdoc',panel.dataset.src);
  if(!f)panel.scrollTop=0;
- if(id==='overview')draw();
+ if(id==='allclasses')draw();
+ if(/^t[0-7]$/.test(id))$('archive').open=true;
 }
 btns.forEach(b=>{b.onclick=()=>location.hash=b.dataset.t;$('mobile').add(new Option(b.textContent,b.dataset.t))});
 $('mobile').onchange=e=>location.hash=e.target.value;window.onhashchange=show;show();
